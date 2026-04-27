@@ -1,0 +1,148 @@
+[gd_scene format=3 uid="uid://d1it85uw0jdsd"]
+
+[ext_resource type="ArrayMesh" uid="uid://bxy4w2oca8at" path="res://assets/models/meiro.obj" id="1_rwm0n"]
+[ext_resource type="Script" uid="uid://b2y8h3xv276qm" path="res://assets/scripts/player.gd" id="1_s027a"]
+[ext_resource type="Script" uid="uid://b5iqw4s6oalpa" path="res://assets/scripts/player_main_detecter.gd" id="3_4wcc8"]
+[ext_resource type="PackedScene" uid="uid://4p2yulaq1hrv" path="res://assets/models/meiro_explode.glb" id="3_14505"]
+[ext_resource type="AudioStream" uid="uid://bikjxl33ujg74" path="res://assets/music/explodeSound.mp3" id="5_8sknh"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_14505"]
+size = Vector3(1.9707642, 3.6130066, 1.9556274)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_s027a"]
+size = Vector3(2.0766926, 3.7685163, 2.2586823)
+
+[sub_resource type="Animation" id="Animation_14505"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("explosion/CPUParticles3D:emitting")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_s027a"]
+resource_name = "on_death"
+length = 2.0
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(1.5),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"explode"
+}]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("explosion/CPUParticles3D:emitting")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_14505"]
+_data = {
+&"RESET": SubResource("Animation_14505"),
+&"on_death": SubResource("Animation_s027a")
+}
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_14505"]
+albedo_color = Color(1, 0.5019608, 0, 1)
+grow_amount = 4.53
+distance_fade_mode = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_14505"]
+material = SubResource("StandardMaterial3D_14505")
+size = Vector3(0.5, 0.5, 0.5)
+
+[sub_resource type="Curve" id="Curve_4wcc8"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.9941177, 0), -2.6741571, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4wcc8"]
+size = Vector3(1.7529297, 0.2, 1.91)
+
+[node name="player" type="CharacterBody3D" unique_id=901680893]
+collision_layer = 2
+collision_mask = 5
+axis_lock_linear_z = true
+script = ExtResource("1_s027a")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=876745805]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.008880615, 1.756424, -0.00015258789)
+shape = SubResource("BoxShape3D_14505")
+
+[node name="body" type="Node3D" parent="." unique_id=2024968601]
+transform = Transform3D(0.25881907, 0, 0.9659258, 0, 1, 0, -0.9659258, 0, 0.25881907, 0, 0, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="body" unique_id=1394363167]
+mesh = ExtResource("1_rwm0n")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1543305298]
+transform = Transform3D(1, 4.371139e-08, 4.3711392e-08, -4.371139e-08, -4.371139e-08, 1, 4.3711392e-08, -1, -4.3711385e-08, 0, 8.771269, 0)
+
+[node name="detecter" type="Area3D" parent="." unique_id=1942672716]
+collision_layer = 2
+collision_mask = 56
+script = ExtResource("3_4wcc8")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="detecter" unique_id=2099471361]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00016307831, 1.7534794, 0.03227997)
+shape = SubResource("BoxShape3D_s027a")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=854109652]
+libraries/ = SubResource("AnimationLibrary_14505")
+
+[node name="explosion" type="Node3D" parent="." unique_id=1399384345]
+visible = false
+
+[node name="meiro_explode" parent="explosion" unique_id=85981142 instance=ExtResource("3_14505")]
+
+[node name="CPUParticles3D" type="CPUParticles3D" parent="explosion" unique_id=1708853300]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1558027, 0)
+emitting = false
+amount = 50
+lifetime = 2.0
+one_shot = true
+explosiveness = 1.0
+mesh = SubResource("BoxMesh_14505")
+direction = Vector3(1, 1, 0)
+spread = 180.0
+initial_velocity_min = 3.95
+initial_velocity_max = 100.0
+scale_amount_curve = SubResource("Curve_4wcc8")
+hue_variation_min = -1.0
+hue_variation_max = 1.0
+
+[node name="head_detecter" type="Area3D" parent="." unique_id=456253603]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5871024, 0)
+collision_layer = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="head_detecter" unique_id=1699951653]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.013183594, 0, 0)
+shape = SubResource("BoxShape3D_4wcc8")
+
+[node name="explosionSound" type="AudioStreamPlayer" parent="." unique_id=909070656]
+stream = ExtResource("5_8sknh")
+volume_db = -10.0
+
+[connection signal="area_entered" from="detecter" to="." method="_on_detectorr_area_entered"]
+[connection signal="body_entered" from="detecter" to="." method="_on_detectorr_body_entered"]
+[connection signal="body_entered" from="head_detecter" to="." method="_on_head_detecter_body_entered"]

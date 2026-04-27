@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://dpc7g1qnqncmb"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_ma100"]
+radial_segments = 8
+rings = 8
+
+[node name="cloud" type="Node3D" unique_id=825342096]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=464635377]
+transform = Transform3D(0.9410515, 0, 0, 0, 0.9410515, 0, 0, 0, 0.9410515, -0.0047406554, 0.27511597, 0)
+visibility_range_end = 30.0
+mesh = SubResource("SphereMesh_ma100")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="." unique_id=457736398]
+transform = Transform3D(0.9410515, 0, 0, 0, 0.9410515, 0, 0, 0, 0.9410515, 0.43902153, -0.03179443, 0)
+visibility_range_end = 30.0
+mesh = SubResource("SphereMesh_ma100")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="." unique_id=1346929378]
+transform = Transform3D(0.9410515, 0, 0, 0, 0.9410515, 0, 0, 0, 0.9410515, -0.0310089, -0.03179443, 0.18301189)
+visibility_range_end = 30.0
+mesh = SubResource("SphereMesh_ma100")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=1520018895]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5651642, 0, 0)
+visibility_range_end = 30.0
+mesh = SubResource("SphereMesh_ma100")

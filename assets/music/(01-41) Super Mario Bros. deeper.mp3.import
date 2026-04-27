@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://c0einb358w6er"
+path="res://.godot/imported/(01-41) Super Mario Bros. deeper.mp3-d6ed9ebf282d0c7a3457c76c07fba77e.mp3str"
+
+[deps]
+
+source_file="res://assets/music/(01-41) Super Mario Bros. deeper.mp3"
+dest_files=["res://.godot/imported/(01-41) Super Mario Bros. deeper.mp3-d6ed9ebf282d0c7a3457c76c07fba77e.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

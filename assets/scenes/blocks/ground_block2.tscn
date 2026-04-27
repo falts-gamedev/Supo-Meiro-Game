@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://qfr8whv00s3h"]
+
+[ext_resource type="Texture2D" uid="uid://dqsauhls7s7mn" path="res://assets/textures/block2.png" id="1_7aifm"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5ph6t"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_bdxp1"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wkwrv"]
+albedo_texture = ExtResource("1_7aifm")
+uv1_scale = Vector3(3.03, 1.995, 3.03)
+
+[node name="groundBlock" type="StaticBody3D" unique_id=300135410]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+collision_mask = 10
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1205383772]
+shape = SubResource("BoxShape3D_5ph6t")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1042793758]
+visibility_range_end = 30.0
+mesh = SubResource("BoxMesh_bdxp1")
+surface_material_override/0 = SubResource("StandardMaterial3D_wkwrv")

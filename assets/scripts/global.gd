@@ -1,0 +1,9 @@
+extends Node
+
+var player_current_level: int = 1
+var player_lifes: int = 3
+var life: int:
+	set(value):
+		life = clampi(value, 0,100)
+
+signal player_damaged

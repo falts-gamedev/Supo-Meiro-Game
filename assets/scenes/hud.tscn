@@ -1,0 +1,139 @@
+[gd_scene format=3 uid="uid://b4n1bphlwx6k3"]
+
+[ext_resource type="Script" uid="uid://3dc4xdbenrhs" path="res://assets/scripts/hud.gd" id="1_tdpgl"]
+[ext_resource type="Texture2D" uid="uid://cklexcl5fl2g2" path="res://assets/sprites/meiros-head.png" id="2_ngyco"]
+[ext_resource type="FontFile" uid="uid://khtqvdd8dlli" path="res://assets/fonts/VCR_OSD_MONO_1.001.ttf" id="3_ngyco"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_k2t1h"]
+font_size = 100
+
+[sub_resource type="Animation" id="Animation_ngyco"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("meiro_head:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("meiro_head:self_modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_tjl0v"]
+resource_name = "damage"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("meiro_head:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, -0.17453292, 0.17453292, -0.17453292, 0.17453292, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("meiro_head:self_modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 0.56078434, 0.56078434, 1), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_a5g2a"]
+_data = {
+&"RESET": SubResource("Animation_ngyco"),
+&"damage": SubResource("Animation_tjl0v")
+}
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tjl0v"]
+bg_color = Color(0.6, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_a5g2a"]
+font = ExtResource("3_ngyco")
+font_size = 24
+
+[node name="hud" type="Control" unique_id=1385188447]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1116.0
+offset_bottom = 632.0
+script = ExtResource("1_tdpgl")
+
+[node name="Label" type="Label" parent="." unique_id=223881796]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="Label2" type="Label" parent="." unique_id=1596496592]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "ABSOLUTE CINEMA"
+label_settings = SubResource("LabelSettings_k2t1h")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="life" type="Control" parent="." unique_id=15184931]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="meiro_head" type="TextureRect" parent="life" unique_id=1090184462]
+layout_mode = 0
+offset_left = 20.0
+offset_right = 157.0
+offset_bottom = 104.0
+pivot_offset_ratio = Vector2(0.5, 0.575)
+texture = ExtResource("2_ngyco")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="damage_anim" type="AnimationPlayer" parent="life" unique_id=352475096]
+libraries/ = SubResource("AnimationLibrary_a5g2a")
+
+[node name="lifebar" type="ProgressBar" parent="life" unique_id=1285203355]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 101.0
+offset_right = 172.0
+offset_bottom = 109.0
+theme_override_styles/fill = SubResource("StyleBoxFlat_tjl0v")
+step = 1.0
+value = 100.0
+rounded = true
+show_percentage = false
+
+[node name="lifes" type="Label" parent="life" unique_id=772805697]
+layout_mode = 0
+offset_left = 131.0
+offset_top = 71.0
+offset_right = 171.0
+offset_bottom = 94.0
+text = "x3"
+label_settings = SubResource("LabelSettings_a5g2a")

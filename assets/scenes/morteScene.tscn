@@ -1,0 +1,110 @@
+[gd_scene format=3 uid="uid://cl4ppxsfiptwd"]
+
+[ext_resource type="Script" uid="uid://8u728ex17xoj" path="res://assets/scripts/morte_Scene.gd" id="1_vlpxs"]
+[ext_resource type="FontFile" uid="uid://khtqvdd8dlli" path="res://assets/fonts/VCR_OSD_MONO_1.001.ttf" id="2_0x6ni"]
+[ext_resource type="Texture2D" uid="uid://cklexcl5fl2g2" path="res://assets/sprites/meiros-head.png" id="3_dqwb0"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_0x6ni"]
+font = ExtResource("2_0x6ni")
+font_size = 90
+
+[sub_resource type="Animation" id="Animation_dqwb0"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TextureRect:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("TextureRect:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_volfm"]
+resource_name = "damaged"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TextureRect:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, -0.17453292, 0.17453292, -0.17453292, 0.17453292, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("TextureRect:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.39),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 0.4627451, 0.4627451, 1), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_34su8"]
+_data = {
+&"RESET": SubResource("Animation_dqwb0"),
+&"damaged": SubResource("Animation_volfm")
+}
+
+[node name="morte" type="Control" unique_id=156782667]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_vlpxs")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=2077303750]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1247788885]
+layout_mode = 0
+offset_left = 234.0
+offset_top = 4.0
+offset_right = 697.0
+offset_bottom = 652.0
+pivot_offset = Vector2(238, 358)
+texture = ExtResource("3_dqwb0")
+stretch_mode = 5
+
+[node name="lifes" type="Label" parent="." unique_id=266766326]
+layout_mode = 0
+offset_left = 640.0
+offset_top = 384.0
+offset_right = 1167.0
+offset_bottom = 464.0
+text = "x3"
+label_settings = SubResource("LabelSettings_0x6ni")
+vertical_alignment = 2
+
+[node name="anim" type="AnimationPlayer" parent="." unique_id=873113809]
+libraries/ = SubResource("AnimationLibrary_34su8")

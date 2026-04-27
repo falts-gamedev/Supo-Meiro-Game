@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://b6ny41kx661ev"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kt32f"]
+albedo_color = Color(0, 0.627451, 0, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_p247t"]
+material = SubResource("StandardMaterial3D_kt32f")
+radial_segments = 8
+rings = 8
+
+[node name="plant" type="Node3D" unique_id=825342096]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=464635377]
+transform = Transform3D(0.9410515, 0, 0, 0, 0.9410515, 0, 0, 0, 0.9410515, -0.0047406554, 0.27511597, 0)
+visibility_range_end = 30.0
+mesh = SubResource("SphereMesh_p247t")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="." unique_id=457736398]
+transform = Transform3D(0.9410515, 0, 0, 0, 0.9410515, 0, 0, 0, 0.9410515, 0.43902153, -0.03179443, 0)
+visibility_range_end = 30.0
+mesh = SubResource("SphereMesh_p247t")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=1520018895]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5651642, 0, 0)
+visibility_range_end = 30.0
+mesh = SubResource("SphereMesh_p247t")

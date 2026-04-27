@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://bhgsokais0iit"]
+
+[ext_resource type="Texture2D" uid="uid://hh464l62w876" path="res://assets/textures/bloco.png" id="1_clv7a"]
+[ext_resource type="Script" uid="uid://bfc7cajnb10ew" path="res://assets/scripts/ground_block_1.gd" id="1_wb127"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5ph6t"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_bdxp1"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_et3nh"]
+albedo_texture = ExtResource("1_clv7a")
+uv1_scale = Vector3(2.765, 1.975, 2.765)
+uv1_world_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h7rot"]
+albedo_texture = ExtResource("1_clv7a")
+
+[sub_resource type="BoxMesh" id="BoxMesh_et3nh"]
+material = SubResource("StandardMaterial3D_h7rot")
+
+[sub_resource type="Curve" id="Curve_w6h8f"]
+_data = [Vector2(0.0093458, 0.7163341), 0.0, 0.0, 0, 0, Vector2(1, 0), -1.8544866, 0.0, 0, 0]
+point_count = 2
+
+[node name="groundBlock" type="StaticBody3D" unique_id=300135410 groups=["BreakableBlock"]]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+collision_mask = 10
+script = ExtResource("1_wb127")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1205383772]
+shape = SubResource("BoxShape3D_5ph6t")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1042793758]
+visibility_range_end = 30.0
+mesh = SubResource("BoxMesh_bdxp1")
+surface_material_override/0 = SubResource("StandardMaterial3D_et3nh")
+
+[node name="particle" type="CPUParticles3D" parent="." unique_id=725410375]
+emitting = false
+lifetime = 2.0
+one_shot = true
+explosiveness = 1.0
+mesh = SubResource("BoxMesh_et3nh")
+direction = Vector3(10, 50, 10)
+spread = 180.0
+initial_velocity_min = 4.0
+initial_velocity_max = 5.0
+scale_amount_curve = SubResource("Curve_w6h8f")
