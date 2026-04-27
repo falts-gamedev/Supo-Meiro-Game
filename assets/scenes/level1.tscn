@@ -201,9 +201,10 @@ transform = Transform3D(3.0212417, 0, 0, 0, 3.0212417, 0, 0, 0, 3.0212417, 172.9
 
 [node name="ground" type="Node3D" parent="scene" unique_id=1978007446]
 
-[node name="Camera3D" type="Camera3D" parent="scene" unique_id=73721849]
+[node name="Camera3D" type="Camera3D" parent="scene" unique_id=73721849 node_paths=PackedStringArray("target")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.9907637, 12.705925)
 script = ExtResource("5_5o48e")
+target = NodePath("../../entities/player")
 
 [node name="blocks" type="Node3D" parent="scene" unique_id=1261591043]
 
@@ -217,12 +218,11 @@ times = 2
 [node name="interrogationBlock2" parent="scene/blocks/interrogationBlocks" unique_id=1969751317 instance=ExtResource("6_k3v2w")]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 26, 8, 0)
 item_path = "res://assets/scenes/enemies/boomba.tscn"
-times = 100
 
 [node name="interrogationBlock3" parent="scene/blocks/interrogationBlocks" unique_id=1209716475 instance=ExtResource("6_k3v2w")]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 16, 8, 0)
 item_path = "res://assets/scenes/items/mushroom.tscn"
-times = 12
+times = 1000
 
 [node name="interrogationBlock4" parent="scene/blocks/interrogationBlocks" unique_id=1016381572 instance=ExtResource("6_k3v2w")]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 30, 8, 0)
