@@ -2,50 +2,12 @@
 
 [ext_resource type="Script" uid="uid://cnmkiygm7yn3p" path="res://assets/cutscenes/cutscene_1.gd" id="1_7c0rj"]
 [ext_resource type="VideoStream" uid="uid://buouyrilfa0n7" path="res://assets/cutscenes/cutscene1.ogv" id="1_15tyi"]
-[ext_resource type="Texture2D" uid="uid://0d58r733sgws" path="res://assets/sprites/circleSkip/circle1.png" id="3_86ssa"]
-[ext_resource type="Texture2D" uid="uid://c6ga1w70kuvuj" path="res://assets/sprites/circleSkip/circle2.png" id="4_3s6la"]
-[ext_resource type="Texture2D" uid="uid://boooulpjluiox" path="res://assets/sprites/circleSkip/circle3.png" id="5_qsab7"]
-[ext_resource type="Texture2D" uid="uid://dppdeopv7xdj" path="res://assets/sprites/circleSkip/circle4.png" id="6_8rio0"]
-[ext_resource type="Texture2D" uid="uid://brmiraq4c2ko3" path="res://assets/sprites/circleSkip/circle5.png" id="7_mytqg"]
-[ext_resource type="Texture2D" uid="uid://clesq5bgwv8rw" path="res://assets/sprites/circleSkip/circle6.png" id="8_6oam3"]
-[ext_resource type="Texture2D" uid="uid://b51jh6x4tpg3f" path="res://assets/sprites/circleSkip/circle7.png" id="9_jmot4"]
-[ext_resource type="Texture2D" uid="uid://b3wtylhateb3l" path="res://assets/sprites/circleSkip/circle8.png" id="10_7mdya"]
+[ext_resource type="Script" uid="uid://cbc6r3x84ejtj" path="res://addons/radial_progress/RadialProgress.gd" id="3_3s6la"]
 [ext_resource type="FontFile" uid="uid://khtqvdd8dlli" path="res://assets/fonts/VCR_OSD_MONO_1.001.ttf" id="11_hc75s"]
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_1gcn7"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": null
-}, {
-"duration": 1.0,
-"texture": ExtResource("3_86ssa")
-}, {
-"duration": 1.0,
-"texture": ExtResource("4_3s6la")
-}, {
-"duration": 1.0,
-"texture": ExtResource("5_qsab7")
-}, {
-"duration": 1.0,
-"texture": ExtResource("6_8rio0")
-}, {
-"duration": 1.0,
-"texture": ExtResource("7_mytqg")
-}, {
-"duration": 1.0,
-"texture": ExtResource("8_6oam3")
-}, {
-"duration": 1.0,
-"texture": ExtResource("9_jmot4")
-}, {
-"duration": 1.0,
-"texture": ExtResource("10_7mdya")
-}],
-"loop": false,
-"name": &"loading",
-"speed": 5.0
-}]
+[sub_resource type="LabelSettings" id="LabelSettings_tdsbs"]
+font = ExtResource("11_hc75s")
+font_size = 40
 
 [sub_resource type="LabelSettings" id="LabelSettings_fp2wu"]
 font = ExtResource("11_hc75s")
@@ -76,7 +38,7 @@ tracks/0/path = NodePath("alert:modulate")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 1, 2, 3.0333333, 4.0333333),
+"times": PackedFloat32Array(0, 1, 2, 3.0333333, 4),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 0,
 "values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
@@ -86,42 +48,6 @@ tracks/0/keys = {
 _data = {
 &"RESET": SubResource("Animation_7c0rj"),
 &"intro": SubResource("Animation_86ssa")
-}
-
-[sub_resource type="Animation" id="Animation_qsab7"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:color")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Color(0, 0, 0, 0)]
-}
-
-[sub_resource type="Animation" id="Animation_8rio0"]
-resource_name = "exit"
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:color")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 1),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Color(0, 0, 0, 0), Color(0, 0, 0, 1)]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_mytqg"]
-_data = {
-&"RESET": SubResource("Animation_qsab7"),
-&"exit": SubResource("Animation_8rio0")
 }
 
 [node name="cutscene1" type="Control" unique_id=1932123589]
@@ -154,12 +80,38 @@ grow_vertical = 2
 scale = Vector2(0.6, 0.6)
 stream = ExtResource("1_15tyi")
 
-[node name="loading" type="AnimatedSprite2D" parent="." unique_id=1385657645]
-position = Vector2(1056, 560)
-scale = Vector2(0.1895466, 0.1895466)
-sprite_frames = SubResource("SpriteFrames_1gcn7")
-animation = &"loading"
-speed_scale = 0.6
+[node name="RadialProgress" type="Control" parent="." unique_id=456690739]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -104.0
+offset_top = -104.0
+offset_right = -64.0
+offset_bottom = -64.0
+grow_horizontal = 0
+grow_vertical = 0
+scale = Vector2(0.39, 0.39)
+script = ExtResource("3_3s6la")
+radius = 100.0
+progress = 7.03
+bg_color = Color(0.11858138, 0.11858139, 0.11858136, 1)
+bar_color = Color(0.8862616, 0.88626146, 0.8862615, 1)
+ring = true
+metadata/_custom_type_script = "uid://cbc6r3x84ejtj"
+
+[node name="Label" type="Label" parent="RadialProgress" unique_id=443672100]
+layout_mode = 0
+offset_left = -102.5641
+offset_top = -102.5641
+offset_right = 102.56407
+offset_bottom = 102.56407
+text = "Skip"
+label_settings = SubResource("LabelSettings_tdsbs")
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="alert" type="Label" parent="." unique_id=274903428]
 modulate = Color(1, 1, 1, 0)
@@ -181,17 +133,3 @@ horizontal_alignment = 1
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1124029376]
 libraries/ = SubResource("AnimationLibrary_3s6la")
-
-[node name="transition" type="ColorRect" parent="." unique_id=416522096]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0, 0, 0, 0)
-
-[node name="anim" type="AnimationPlayer" parent="transition" unique_id=1994163411]
-libraries/ = SubResource("AnimationLibrary_mytqg")
-
-[connection signal="animation_finished" from="loading" to="." method="_on_loading_animation_finished"]

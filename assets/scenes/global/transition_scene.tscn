@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://ctol0wlmascid"]
+
+[ext_resource type="Script" uid="uid://clfbxfmlgs6jb" path="res://assets/scripts/transition_scene.gd" id="1_q4w77"]
+[ext_resource type="FontFile" uid="uid://khtqvdd8dlli" path="res://assets/fonts/VCR_OSD_MONO_1.001.ttf" id="2_7rvxh"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_84gwq"]
+font = ExtResource("2_7rvxh")
+font_size = 30
+
+[node name="transition_scene" type="Control" unique_id=1289068717]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_q4w77")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=857736208]
+follow_viewport_enabled = true
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=836547949]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0)
+
+[node name="loading_text" type="Label" parent="CanvasLayer" unique_id=1761520033]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = -56.0
+offset_right = 200.0
+offset_bottom = -16.0
+grow_vertical = 0
+text = "Loading..."
+label_settings = SubResource("LabelSettings_84gwq")

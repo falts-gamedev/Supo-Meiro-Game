@@ -213,7 +213,6 @@ target = NodePath("../../entities/player")
 [node name="interrogationBlock" parent="scene/blocks/interrogationBlocks" unique_id=300135410 instance=ExtResource("6_k3v2w")]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 28, 16, 0)
 item_path = "res://assets/scenes/items/mushroom.tscn"
-times = 2
 
 [node name="interrogationBlock2" parent="scene/blocks/interrogationBlocks" unique_id=1969751317 instance=ExtResource("6_k3v2w")]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 26, 8, 0)
@@ -222,7 +221,6 @@ item_path = "res://assets/scenes/enemies/boomba.tscn"
 [node name="interrogationBlock3" parent="scene/blocks/interrogationBlocks" unique_id=1209716475 instance=ExtResource("6_k3v2w")]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 16, 8, 0)
 item_path = "res://assets/scenes/items/mushroom.tscn"
-times = 1000
 
 [node name="interrogationBlock4" parent="scene/blocks/interrogationBlocks" unique_id=1016381572 instance=ExtResource("6_k3v2w")]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 30, 8, 0)

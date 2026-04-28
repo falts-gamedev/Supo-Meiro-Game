@@ -1,11 +1,9 @@
 extends Node
 
-
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+var data: Dictionary={
+	"window_mode": "windowed", #fullscreen or windowed
+	"sensibility": 5,
+	"resolution_x": 1920,
+	"resolution_y": 1080,
+	"language": "eng"
+}

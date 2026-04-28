@@ -2,9 +2,12 @@ extends Control
 
 @onready var alert = $alert as Label
 @onready var video = $VideoStreamPlayer as VideoStreamPlayer
-@onready var skip_loading = $loading as AnimatedSprite2D
+@onready var skip_loading = $RadialProgress as RadialProgress
 
+var needed_time = 4.0
+var time_count = 0
 
+var loading_fade_time = 0.5
 
 func _ready() -> void:
 	$AnimationPlayer.play("intro")
@@ -13,15 +16,20 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("Skip"):
-		skip_loading.play("loading")
+		var tween_fade = get_tree().create_tween()
+		tween_fade.tween_property(skip_loading, "modulate", Color(1,1,1,1), loading_fade_time)
+	if Input.is_action_pressed("Skip"):
+		time_count += delta
 	if Input.is_action_just_released("Skip"):
-		skip_loading.stop()
+		time_count = 0
+		var tween_fade = get_tree().create_tween()
+		tween_fade.tween_property(skip_loading, "modulate", Color(1,1,1,0), loading_fade_time)
 
-func _on_loading_animation_finished() -> void:
-	transition()
+	skip_loading.progress = lerp(skip_loading.progress, (time_count/needed_time)*100, 0.2)
+	
+	if time_count >= needed_time:
+		transition()
 
 func transition():
 	video.paused = true
-	$transition/anim.play("exit")
-	await $transition/anim.animation_finished
-	get_tree().change_scene_to_file("res://assets/scenes/level1.tscn")
+	TransitionScene.change_scene("res://assets/scenes/level1.tscn", "in_out", 1,3,1, true)
