@@ -68,6 +68,7 @@ Skip={
 
 [internationalization]
 
+locale/translations=PackedStringArray("res://assets/translations/translations.en_US.translation", "res://assets/translations/translations.es_ES.translation", "res://assets/translations/translations.pt_BR.translation")
 locale/locale_filter_mode=0
 
 [layer_names]

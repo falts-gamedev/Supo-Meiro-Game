@@ -1,0 +1,35 @@
+extends Control
+
+
+@onready var subtitle_text = $current_subtitle as Label
+
+var cutscene1: Dictionary={
+	"1": [1.3, 3.9, "S_A1"], # inicio fim texto
+	"2": [22.1, 24.9, "S_A2"],
+	"3": [27, 29.4, "S_A3"],
+	"4": [59.9, 64.1, "S_A4"],
+	"5": [77.7, 80.7, "S_A5"]
+}
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	if subtitle_text.text == "":
+		subtitle_text.hide()
+	else:
+		subtitle_text.show()
+
+func play_video(data, video: VideoStreamPlayer):
+	for sub in data:
+		while video.stream_position < data[sub][0]:
+			await get_tree().process_frame
+		$debug.text = str(video.stream_position, " ", tr(data[sub][2]))
+		subtitle_text.text = tr(data[sub][2])
+		while video.stream_position < data[sub][1]:
+			await get_tree().process_frame
+		$debug.text = str(video.get_stream_position(), " ", tr(data[sub][2]))
+		subtitle_text.text = ""

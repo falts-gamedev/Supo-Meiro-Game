@@ -7,7 +7,13 @@
 font = ExtResource("2_7rvxh")
 font_size = 30
 
-[node name="transition_scene" type="Control" unique_id=1289068717]
+[node name="transition_scene" type="CanvasLayer" unique_id=857736208]
+layer = 5
+visible = false
+follow_viewport_enabled = true
+script = ExtResource("1_q4w77")
+
+[node name="nodes" type="Control" parent="." unique_id=1289068717]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -15,12 +21,9 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-script = ExtResource("1_q4w77")
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=857736208]
-follow_viewport_enabled = true
-
-[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=836547949]
+[node name="ColorRect" type="ColorRect" parent="nodes" unique_id=836547949]
+layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -28,8 +31,9 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 0)
 
-[node name="loading_text" type="Label" parent="CanvasLayer" unique_id=1761520033]
+[node name="loading_text" type="Label" parent="nodes" unique_id=1761520033]
 modulate = Color(1, 1, 1, 0)
+layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
@@ -38,5 +42,5 @@ offset_top = -56.0
 offset_right = 200.0
 offset_bottom = -16.0
 grow_vertical = 0
-text = "Loading..."
+text = "T_LOADING"
 label_settings = SubResource("LabelSettings_84gwq")

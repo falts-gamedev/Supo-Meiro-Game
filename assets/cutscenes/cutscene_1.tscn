@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cnmkiygm7yn3p" path="res://assets/cutscenes/cutscene_1.gd" id="1_7c0rj"]
 [ext_resource type="VideoStream" uid="uid://buouyrilfa0n7" path="res://assets/cutscenes/cutscene1.ogv" id="1_15tyi"]
 [ext_resource type="Script" uid="uid://cbc6r3x84ejtj" path="res://addons/radial_progress/RadialProgress.gd" id="3_3s6la"]
+[ext_resource type="PackedScene" uid="uid://cgn70pn0e1ijo" path="res://assets/scenes/tools/subtitle_manager.tscn" id="5_kqwws"]
 [ext_resource type="FontFile" uid="uid://khtqvdd8dlli" path="res://assets/fonts/VCR_OSD_MONO_1.001.ttf" id="11_hc75s"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_tdsbs"]
@@ -81,6 +82,7 @@ scale = Vector2(0.6, 0.6)
 stream = ExtResource("1_15tyi")
 
 [node name="RadialProgress" type="Control" parent="." unique_id=456690739]
+modulate = Color(1, 1, 1, 0)
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
@@ -108,7 +110,7 @@ offset_left = -102.5641
 offset_top = -102.5641
 offset_right = 102.56407
 offset_bottom = 102.56407
-text = "Skip"
+text = "T_SKIP"
 label_settings = SubResource("LabelSettings_tdsbs")
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -127,9 +129,21 @@ offset_right = 124.0
 offset_bottom = -81.0
 grow_horizontal = 2
 grow_vertical = 0
-text = "Hold enter to skip"
+text = "T_SKIP_MESSAGE"
 label_settings = SubResource("LabelSettings_fp2wu")
 horizontal_alignment = 1
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1124029376]
 libraries/ = SubResource("AnimationLibrary_3s6la")
+
+[node name="subtitle_manager" parent="." unique_id=1189607306 instance=ExtResource("5_kqwws")]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+offset_left = -96.0
+offset_top = -96.0
+offset_right = -96.0
+offset_bottom = -96.0
+grow_vertical = 0

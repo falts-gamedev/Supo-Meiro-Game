@@ -5,5 +5,5 @@ var data: Dictionary={
 	"sensibility": 5,
 	"resolution_x": 1920,
 	"resolution_y": 1080,
-	"language": "eng"
+	"language": "en-US"
 }

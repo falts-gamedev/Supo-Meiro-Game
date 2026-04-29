@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://cgn70pn0e1ijo"]
+
+[ext_resource type="Script" uid="uid://bus5jtp1jqchw" path="res://assets/scripts/subtitles.gd" id="1_l6yba"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7bqm6"]
+bg_color = Color(0, 0, 0, 1)
+expand_margin_left = 5.0
+expand_margin_right = 5.0
+
+[node name="subtitle_manager" type="Control" unique_id=1189607306]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_l6yba")
+
+[node name="current_subtitle" type="Label" parent="." unique_id=1666144999]
+layout_mode = 0
+offset_top = 8.0
+offset_right = 191.0
+offset_bottom = 31.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_7bqm6")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="debug" type="Label" parent="." unique_id=1990253784]
+visible = false
+layout_mode = 0
+offset_top = 40.0
+offset_right = 191.0
+offset_bottom = 63.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_7bqm6")
+text = "AAAAAAAAAAAAAAAAAA"
+horizontal_alignment = 1
+vertical_alignment = 1

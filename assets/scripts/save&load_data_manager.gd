@@ -3,6 +3,9 @@ extends Node
 var game_data_path: = "user://saves/game_config.json"
 var saves_data_path: = "user://saves/save_data.json"
 
+func _ready() -> void:
+	load_game_data()
+
 func load_game_data():#carregar configurações
 	if not FileAccess.file_exists(game_data_path):
 		printerr("O arquivo de carregamento não existe.")
@@ -24,6 +27,8 @@ func load_game_data():#carregar configurações
 	return json.data
 	
 func save_game_data(data: Dictionary = GameConfig.data):# salvar configurações
+	DirAccess.make_dir_recursive_absolute("user://saves")
+	
 	var save_file = FileAccess.open(game_data_path, FileAccess.WRITE)
 	if save_file == null: 
 		printerr("Arquivo no caminho: ",game_data_path, " tem erros ou não existe.")

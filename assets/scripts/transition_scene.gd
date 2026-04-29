@@ -1,12 +1,32 @@
-extends Control
+extends CanvasLayer
 
-@onready var colorrect = $CanvasLayer/ColorRect as ColorRect
-@onready var loading_text = $CanvasLayer/loading_text as Label
+@onready var colorrect = $nodes/ColorRect as ColorRect
+@onready var loading_text = $nodes/loading_text as Label
+var in_transition: bool = false
+
+func _ready() -> void:
+	visible = false
+
+func enter_scene(duration_out: float = 1):
+	visible = true
+	in_transition = true
+	var tween_out = get_tree().create_tween()
+	colorrect.color = Color(0,0,0,1)
+	
+	tween_out.tween_property(colorrect, "color", Color(0,0,0,0), duration_out)
+	
+	await tween_out.finished
+	in_transition = false
+	visible = false
+	colorrect.color = Color(0,0,0,0)
 
 func change_scene(scene_path: String, ease: String = "none", duration_in:float= 0, duration: float = 1,duration_out: float=0, loading_indicator: bool = true):
+	if in_transition:
+		return
+	in_transition = true
+	visible = true
 	var tween_in = get_tree().create_tween()
 	var text_tween = get_tree().create_tween()
-	mouse_filter = Control.MOUSE_FILTER_STOP
 	if loading_indicator:
 		text_tween.tween_property(loading_text, "modulate", Color(1,1,1,1), duration_in)
 	if ease == "in" or ease == "in_out":
@@ -21,6 +41,7 @@ func change_scene(scene_path: String, ease: String = "none", duration_in:float= 
 	
 	await get_tree().create_timer(duration).timeout
 	get_tree().change_scene_to_packed(loaded_scene)
+	await get_tree().scene_changed
 	var tween_out = get_tree().create_tween()
 	var text_tween_out = get_tree().create_tween()
 
@@ -30,4 +51,5 @@ func change_scene(scene_path: String, ease: String = "none", duration_in:float= 
 		tween_out.tween_property(colorrect, "color", Color(0,0,0,0), duration_out)
 		await tween_out.finished
 	colorrect.color = Color(0,0,0,0)
-	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	in_transition = false
+	visible =false

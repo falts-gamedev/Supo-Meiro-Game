@@ -13,6 +13,7 @@ func _ready() -> void:
 	$AnimationPlayer.play("intro")
 	await $AnimationPlayer.animation_finished
 	video.play()
+	$subtitle_manager.play_video($subtitle_manager.cutscene1, video)
 
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("Skip"):

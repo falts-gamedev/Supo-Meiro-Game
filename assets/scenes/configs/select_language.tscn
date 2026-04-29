@@ -1,5 +1,41 @@
 [gd_scene format=3 uid="uid://cs8iv1n4cof4q"]
 
+[ext_resource type="Script" uid="uid://br1doo6g2rfm2" path="res://assets/scenes/configs/select_language_config.gd" id="1_mfadk"]
+[ext_resource type="FontFile" uid="uid://khtqvdd8dlli" path="res://assets/fonts/VCR_OSD_MONO_1.001.ttf" id="1_olxoo"]
+[ext_resource type="StyleBox" uid="uid://dqvhfwgktgr5d" path="res://assets/resources/buttons/select_buttons_style_box_flat.tres" id="2_n65l6"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mfadk"]
+bg_color = Color(0.31431624, 0.31431606, 0.3143161, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+corner_detail = 1
+expand_margin_left = 3.0
+expand_margin_top = 3.0
+expand_margin_right = 3.0
+expand_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tad7c"]
+bg_color = Color(0.31431624, 0.31431606, 0.3143161, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 1)
+corner_detail = 1
+expand_margin_left = 3.0
+expand_margin_top = 3.0
+expand_margin_right = 3.0
+expand_margin_bottom = 3.0
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_n65l6"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_g2upq"]
+font = ExtResource("1_olxoo")
+font_size = 30
+
 [node name="select_language" type="Control" unique_id=2106429700]
 layout_mode = 3
 anchors_preset = 15
@@ -7,3 +43,109 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_mfadk")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=481542701]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1879632237]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -4.0
+offset_top = -4.0
+offset_right = 4.0
+offset_bottom = 4.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=114459111]
+layout_mode = 2
+alignment = 1
+
+[node name="ptbr" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=818058746]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_olxoo")
+theme_override_styles/normal = ExtResource("2_n65l6")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_mfadk")
+theme_override_styles/hover = SubResource("StyleBoxFlat_tad7c")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_tad7c")
+toggle_mode = true
+button_group = SubResource("ButtonGroup_n65l6")
+text = "Português"
+
+[node name="VSeparator" type="VSeparator" parent="VBoxContainer/HBoxContainer" unique_id=1977729841]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+
+[node name="eng" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=2059304713]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_olxoo")
+theme_override_styles/normal = ExtResource("2_n65l6")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_mfadk")
+theme_override_styles/hover = SubResource("StyleBoxFlat_tad7c")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_tad7c")
+toggle_mode = true
+button_pressed = true
+button_group = SubResource("ButtonGroup_n65l6")
+text = "English"
+
+[node name="VSeparator2" type="VSeparator" parent="VBoxContainer/HBoxContainer" unique_id=1425481581]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+
+[node name="span" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=1809454820]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_olxoo")
+theme_override_styles/normal = ExtResource("2_n65l6")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_mfadk")
+theme_override_styles/hover = SubResource("StyleBoxFlat_tad7c")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_tad7c")
+toggle_mode = true
+button_group = SubResource("ButtonGroup_n65l6")
+text = "Español"
+
+[node name="Label" type="Label" parent="." unique_id=784904240]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -272.0
+offset_top = 136.0
+offset_right = 272.0
+offset_bottom = 163.0
+grow_horizontal = 2
+text = "T_SELECT_LANG"
+label_settings = SubResource("LabelSettings_g2upq")
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="." unique_id=1637493246]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -160.0
+offset_top = -248.0
+offset_right = 384.0
+offset_bottom = -221.0
+grow_horizontal = 2
+grow_vertical = 0
+scale = Vector2(0.6, 0.6)
+text = "T_SAVE_LANG"
+label_settings = SubResource("LabelSettings_g2upq")
+horizontal_alignment = 1
+
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/ptbr" to="." method="_on_ptbr_pressed"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/eng" to="." method="_on_eng_pressed"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/span" to="." method="_on_span_pressed"]
