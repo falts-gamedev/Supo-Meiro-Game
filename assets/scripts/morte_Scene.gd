@@ -6,7 +6,7 @@ func _ready() -> void:
 	lifes_anim()
 	await get_tree().create_timer(4).timeout
 	get_tree().change_scene_to_file("res://assets/scenes/level"+str(Global.player_current_level)+".tscn")
-
+	TransitionScene.change_scene("res://assets/scenes/level"+str(Global.player_current_level)+".tscn", "out", 0,1,1)
 
 func lifes_anim():
 	$anim.play("damaged")

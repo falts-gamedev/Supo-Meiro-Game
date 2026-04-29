@@ -212,19 +212,42 @@ target = NodePath("../../entities/player")
 
 [node name="interrogationBlock" parent="scene/blocks/interrogationBlocks" unique_id=300135410 instance=ExtResource("6_k3v2w")]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 28, 16, 0)
-item_path = "res://assets/scenes/items/mushroom.tscn"
 
 [node name="interrogationBlock2" parent="scene/blocks/interrogationBlocks" unique_id=1969751317 instance=ExtResource("6_k3v2w")]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 26, 8, 0)
-item_path = "res://assets/scenes/enemies/boomba.tscn"
+item_path = "res://assets/scenes/items/mushroom.tscn"
 
 [node name="interrogationBlock3" parent="scene/blocks/interrogationBlocks" unique_id=1209716475 instance=ExtResource("6_k3v2w")]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 16, 8, 0)
-item_path = "res://assets/scenes/items/mushroom.tscn"
 
 [node name="interrogationBlock4" parent="scene/blocks/interrogationBlocks" unique_id=1016381572 instance=ExtResource("6_k3v2w")]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 30, 8, 0)
+
+[node name="interrogationBlock5" parent="scene/blocks/interrogationBlocks" unique_id=493519909 instance=ExtResource("6_k3v2w")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 168, 8, 0)
 item_path = "res://assets/scenes/items/mushroom.tscn"
+
+[node name="interrogationBlock7" parent="scene/blocks/interrogationBlocks" unique_id=1494042092 instance=ExtResource("6_k3v2w")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 228, 8, 0)
+
+[node name="interrogationBlock8" parent="scene/blocks/interrogationBlocks" unique_id=1988792921 instance=ExtResource("6_k3v2w")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 234, 8, 0)
+
+[node name="interrogationBlock10" parent="scene/blocks/interrogationBlocks" unique_id=1479610254 instance=ExtResource("6_k3v2w")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 241, 10, 0)
+
+[node name="interrogationBlock11" parent="scene/blocks/interrogationBlocks" unique_id=664545162 instance=ExtResource("6_k3v2w")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 276, 16, 0)
+
+[node name="interrogationBlock12" parent="scene/blocks/interrogationBlocks" unique_id=495985607 instance=ExtResource("6_k3v2w")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 278, 16, 0)
+
+[node name="interrogationBlock9" parent="scene/blocks/interrogationBlocks" unique_id=1220221336 instance=ExtResource("6_k3v2w")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 234, 16, 0)
+item_path = "res://assets/scenes/items/mushroom.tscn"
+
+[node name="interrogationBlock6" parent="scene/blocks/interrogationBlocks" unique_id=2118475767 instance=ExtResource("6_k3v2w")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 200, 16, 0)
 
 [node name="groundBlocks1" type="Node3D" parent="scene/blocks" unique_id=1936041690]
 
@@ -292,6 +315,78 @@ transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 58, 2, -1.7484555e-07)
 
 [node name="groundBlock" parent="scene/blocks/groundBlocks2" unique_id=1584324717 instance=ExtResource("8_ow024")]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 24, 8, 0)
+
+[node name="groundBlock4" parent="scene/blocks/groundBlocks2" unique_id=849135942 instance=ExtResource("8_ow024")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 166, 8, 0)
+
+[node name="groundBlock5" parent="scene/blocks/groundBlocks2" unique_id=376638737 instance=ExtResource("8_ow024")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 170, 8, 0)
+
+[node name="groundBlock6" parent="scene/blocks/groundBlocks2" unique_id=2086006847 instance=ExtResource("8_ow024")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 172, 16, 0)
+
+[node name="groundBlock7" parent="scene/blocks/groundBlocks2" unique_id=2134270682 instance=ExtResource("8_ow024")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 174, 16, 0)
+
+[node name="groundBlock8" parent="scene/blocks/groundBlocks2" unique_id=568722353 instance=ExtResource("8_ow024")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 176, 16, 0)
+
+[node name="groundBlock9" parent="scene/blocks/groundBlocks2" unique_id=1824502996 instance=ExtResource("8_ow024")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 178, 16, 0)
+
+[node name="groundBlock10" parent="scene/blocks/groundBlocks2" unique_id=1622760967 instance=ExtResource("8_ow024")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 180, 16, 0)
+
+[node name="groundBlock11" parent="scene/blocks/groundBlocks2" unique_id=279975393 instance=ExtResource("8_ow024")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 182, 16, 0)
+
+[node name="groundBlock12" parent="scene/blocks/groundBlocks2" unique_id=1337550417 instance=ExtResource("8_ow024")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 184, 16, 0)
+
+[node name="groundBlock13" parent="scene/blocks/groundBlocks2" unique_id=329752689 instance=ExtResource("8_ow024")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 186, 16, 0)
+
+[node name="groundBlock14" parent="scene/blocks/groundBlocks2" unique_id=1192330499 instance=ExtResource("8_ow024")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 194, 16, 0)
+
+[node name="groundBlock15" parent="scene/blocks/groundBlocks2" unique_id=813290616 instance=ExtResource("8_ow024")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 196, 16, 0)
+
+[node name="groundBlock16" parent="scene/blocks/groundBlocks2" unique_id=489039718 instance=ExtResource("8_ow024")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 198, 16, 0)
+
+[node name="groundBlock17" parent="scene/blocks/groundBlocks2" unique_id=386615921 instance=ExtResource("8_ow024")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 200, 8, 0)
+
+[node name="groundBlock18" parent="scene/blocks/groundBlocks2" unique_id=2107339222 instance=ExtResource("8_ow024")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 214, 8, 0)
+
+[node name="groundBlock19" parent="scene/blocks/groundBlocks2" unique_id=741866278 instance=ExtResource("8_ow024")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 216, 8, 0)
+
+[node name="groundBlock20" parent="scene/blocks/groundBlocks2" unique_id=1304918744 instance=ExtResource("8_ow024")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 256, 8, 0)
+
+[node name="groundBlock21" parent="scene/blocks/groundBlocks2" unique_id=2047721463 instance=ExtResource("8_ow024")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 260, 16, 0)
+
+[node name="groundBlock22" parent="scene/blocks/groundBlocks2" unique_id=498856184 instance=ExtResource("8_ow024")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 262, 16, 0)
+
+[node name="groundBlock23" parent="scene/blocks/groundBlocks2" unique_id=516055582 instance=ExtResource("8_ow024")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 264, 16, 0)
+
+[node name="groundBlock24" parent="scene/blocks/groundBlocks2" unique_id=1038540651 instance=ExtResource("8_ow024")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 274, 16, 0)
+
+[node name="groundBlock25" parent="scene/blocks/groundBlocks2" unique_id=1726945349 instance=ExtResource("8_ow024")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 276, 10, 0)
+
+[node name="groundBlock26" parent="scene/blocks/groundBlocks2" unique_id=200141288 instance=ExtResource("8_ow024")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 278, 10, 0)
+
+[node name="groundBlock27" parent="scene/blocks/groundBlocks2" unique_id=232732180 instance=ExtResource("8_ow024")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 280, 16, 0)
 
 [node name="groundBlock2" parent="scene/blocks/groundBlocks2" unique_id=1588463774 instance=ExtResource("8_ow024")]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 28, 8, 0)
@@ -797,18 +892,6 @@ transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 142, 0, 0)
 [node name="groundBlock144" parent="scene/blocks/mainGround" unique_id=1922061955 instance=ExtResource("7_iemjl")]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 142, -2, 0)
 
-[node name="groundBlock145" parent="scene/blocks/mainGround" unique_id=1637059562 instance=ExtResource("7_iemjl")]
-transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 144, 0, 0)
-
-[node name="groundBlock146" parent="scene/blocks/mainGround" unique_id=104076034 instance=ExtResource("7_iemjl")]
-transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 144, -2, 0)
-
-[node name="groundBlock147" parent="scene/blocks/mainGround" unique_id=572873168 instance=ExtResource("7_iemjl")]
-transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 146, 0, 0)
-
-[node name="groundBlock148" parent="scene/blocks/mainGround" unique_id=930997411 instance=ExtResource("7_iemjl")]
-transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 146, -2, 0)
-
 [node name="groundBlock149" parent="scene/blocks/mainGround" unique_id=1045944518 instance=ExtResource("7_iemjl")]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 148, 0, 0)
 
@@ -922,24 +1005,6 @@ transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 184, 0, 0)
 
 [node name="groundBlock186" parent="scene/blocks/mainGround" unique_id=94247075 instance=ExtResource("7_iemjl")]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 184, -2, 0)
-
-[node name="groundBlock187" parent="scene/blocks/mainGround" unique_id=1278376593 instance=ExtResource("7_iemjl")]
-transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 186, 0, 0)
-
-[node name="groundBlock188" parent="scene/blocks/mainGround" unique_id=700363906 instance=ExtResource("7_iemjl")]
-transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 186, -2, 0)
-
-[node name="groundBlock189" parent="scene/blocks/mainGround" unique_id=1542331981 instance=ExtResource("7_iemjl")]
-transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 188, 0, 0)
-
-[node name="groundBlock190" parent="scene/blocks/mainGround" unique_id=994035198 instance=ExtResource("7_iemjl")]
-transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 188, -2, 0)
-
-[node name="groundBlock191" parent="scene/blocks/mainGround" unique_id=1219426579 instance=ExtResource("7_iemjl")]
-transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 190, 0, 0)
-
-[node name="groundBlock192" parent="scene/blocks/mainGround" unique_id=36695092 instance=ExtResource("7_iemjl")]
-transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 190, -2, 0)
 
 [node name="groundBlock193" parent="scene/blocks/mainGround" unique_id=770926392 instance=ExtResource("7_iemjl")]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 192, 0, 0)
@@ -1110,7 +1175,7 @@ transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 246, 0, 0)
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 246, -2, 0)
 
 [node name="groundBlock249" parent="scene/blocks/mainGround" unique_id=106381785 instance=ExtResource("7_iemjl")]
-transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 248, 0, 0)
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 248, 2, 0)
 
 [node name="groundBlock250" parent="scene/blocks/mainGround" unique_id=1535056033 instance=ExtResource("7_iemjl")]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 248, -2, 0)
@@ -1137,7 +1202,7 @@ transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 254, -2, 0)
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 256, 0, 0)
 
 [node name="groundBlock258" parent="scene/blocks/mainGround" unique_id=410280731 instance=ExtResource("7_iemjl")]
-transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 256, -2, 0)
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 256, -4, 0)
 
 [node name="groundBlock259" parent="scene/blocks/mainGround" unique_id=1138447221 instance=ExtResource("7_iemjl")]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 258, 0, 0)
@@ -1607,19 +1672,21 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0285563, 0)
 [node name="enemies" type="Node3D" parent="entities" unique_id=660686463]
 
 [node name="boomba" parent="entities/enemies" unique_id=1011026309 instance=ExtResource("11_0nvoh")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.527891, 1.2894974, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 83.52789, 1.2894974, 0)
 axis_lock_angular_y = true
 
 [node name="boomba2" parent="entities/enemies" unique_id=62871798 instance=ExtResource("11_0nvoh")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.527891, 1.2894974, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 178.5279, 17.289497, 0)
 axis_lock_angular_y = true
+side_right = false
 
 [node name="boomba3" parent="entities/enemies" unique_id=638532514 instance=ExtResource("11_0nvoh")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.527891, 1.2894974, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 181.5279, 17.289497, 0)
 axis_lock_angular_y = true
+side_right = false
 
 [node name="boomba4" parent="entities/enemies" unique_id=2101033474 instance=ExtResource("11_0nvoh")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.527891, 1.2894974, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.527891, 1.2894974, 0)
 axis_lock_angular_y = true
 
 [node name="boomba5" parent="entities/enemies" unique_id=776240608 instance=ExtResource("11_0nvoh")]

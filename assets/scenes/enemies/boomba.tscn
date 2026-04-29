@@ -53,7 +53,7 @@ _data = {
 size = Vector3(1, 0.144, 1.7)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_igkru"]
-size = Vector3(1.217, 1.2618701, 1.9)
+size = Vector3(1.217, 1, 1.9)
 
 [node name="boomba" type="RigidBody3D" unique_id=1011026309]
 collision_layer = 8
@@ -99,10 +99,16 @@ collision_layer = 32
 collision_mask = 2
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="hurtbox" unique_id=1800250535]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.64343506, -0.024584949)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5125, -0.024584949)
 shape = SubResource("BoxShape3D_igkru")
 debug_color = Color(1, 0, 0, 0.41960785)
 
+[node name="VisibleOnScreenNotifier3D" type="VisibleOnScreenNotifier3D" parent="." unique_id=474728647]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+aabb = AABB(-0.585, -1, -1, 1.28, 2, 2)
+
 [connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]
+[connection signal="body_entered" from="hurtbox" to="." method="_on_hurtbox_body_entered"]
+[connection signal="screen_entered" from="VisibleOnScreenNotifier3D" to="." method="_on_visible_on_screen_notifier_3d_screen_entered"]
 
 [editable path="boomba 2_0"]

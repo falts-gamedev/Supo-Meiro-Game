@@ -4,7 +4,7 @@ extends Control
 @onready var video = $VideoStreamPlayer as VideoStreamPlayer
 @onready var skip_loading = $RadialProgress as RadialProgress
 
-var needed_time = 4.0
+var needed_time = 3.0
 var time_count = 0
 
 var loading_fade_time = 0.5
@@ -13,7 +13,7 @@ func _ready() -> void:
 	$AnimationPlayer.play("intro")
 	await $AnimationPlayer.animation_finished
 	video.play()
-	$subtitle_manager.play_video($subtitle_manager.cutscene1, video)
+	$subtitle_manager.played_video($subtitle_manager.cutscene1, video)
 
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("Skip"):
@@ -34,3 +34,7 @@ func _process(delta: float) -> void:
 func transition():
 	video.paused = true
 	TransitionScene.change_scene("res://assets/scenes/level1.tscn", "in_out", 1,3,1, true)
+
+
+func _on_video_stream_player_finished() -> void:
+	transition()

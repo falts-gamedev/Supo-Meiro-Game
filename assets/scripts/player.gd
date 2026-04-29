@@ -9,6 +9,7 @@ var can_flip: bool = true
 var can_jumping = true
 var can_dead: bool = true
 var running: bool = false
+var invincible: bool = false
 
 var speed = 5.0
 var speed_running = 8.0
@@ -67,6 +68,7 @@ func _on_detectorr_body_entered(body: Node3D) -> void:
 func on_death():
 	if not can_dead:
 		return
+	invincible = true
 	Global.life = 0
 	Global.player_lifes -=1
 	$explosion/meiro_explode.rotation = body.rotation
@@ -86,7 +88,7 @@ func on_death():
 	$AnimationPlayer.play("on_death")
 	await get_tree().create_timer(6).timeout
 	
-	get_tree().change_scene_to_file("res://assets/scenes/morteScene.tscn")
+	TransitionScene.change_scene("res://assets/scenes/morteScene.tscn", "none", 1,0,0)
 
 func force_jump(force: String = "medium"):
 	if force == "low":
@@ -140,13 +142,14 @@ func explode():
 			rb.apply_impulse(dir * 16)
 
 
-func _on_detectorr_area_entered(area: Area3D) -> void:
-	if area.get_collision_layer_value(6): # é um hurt box
-		var side = sign(self.position.x-area.global_position.x)
-		#print(self.position.x,"   ",area.global_position.x)
-		if not dead: damage(side)
+#func _on_detectorr_area_entered(area: Area3D) -> void:
+#	if area.get_collision_layer_value(6): # é um hurt box
+#		var side = sign(self.position.x-area.global_position.x)
+#		#print(self.position.x,"   ",area.global_position.x)
+#		if not dead: damage(side)
 		
 func damage(damage_direction: int=0):
+	if dead or invincible: return
 	Global.emit_signal("player_damaged")
 	Global.life -= 20
 	fatigate(2, 4)
@@ -157,6 +160,7 @@ func damage(damage_direction: int=0):
 	if not dead: detecter.turn_hurtbox(true)
 	
 func flash(times, time):
+	invincible = true
 	for t in range(times):
 		if dead: break
 		body.visible = false
@@ -164,6 +168,7 @@ func flash(times, time):
 		if dead: break
 		body.visible = true
 		await get_tree().create_timer(time).timeout
+	invincible = false
 	return
 
 #func fade_color(color: Color,  duration_in: float, duration_out: float, ease: String = "none"):

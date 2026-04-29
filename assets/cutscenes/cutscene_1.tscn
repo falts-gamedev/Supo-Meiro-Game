@@ -147,3 +147,5 @@ offset_top = -96.0
 offset_right = -96.0
 offset_bottom = -96.0
 grow_vertical = 0
+
+[connection signal="finished" from="VideoStreamPlayer" to="." method="_on_video_stream_player_finished"]

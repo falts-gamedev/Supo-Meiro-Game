@@ -25,8 +25,11 @@ func change_scene(scene_path: String, ease: String = "none", duration_in:float= 
 		return
 	in_transition = true
 	visible = true
+	get_tree().paused = true
 	var tween_in = get_tree().create_tween()
 	var text_tween = get_tree().create_tween()
+	tween_in.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	text_tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
 	if loading_indicator:
 		text_tween.tween_property(loading_text, "modulate", Color(1,1,1,1), duration_in)
 	if ease == "in" or ease == "in_out":
@@ -43,7 +46,10 @@ func change_scene(scene_path: String, ease: String = "none", duration_in:float= 
 	get_tree().change_scene_to_packed(loaded_scene)
 	await get_tree().scene_changed
 	var tween_out = get_tree().create_tween()
+	tween_out.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
 	var text_tween_out = get_tree().create_tween()
+	text_tween_out.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	get_tree().paused = false
 
 	if loading_indicator:
 		text_tween_out.tween_property(loading_text, "modulate", Color(1,1,1,0), duration_out)
@@ -53,3 +59,4 @@ func change_scene(scene_path: String, ease: String = "none", duration_in:float= 
 	colorrect.color = Color(0,0,0,0)
 	in_transition = false
 	visible =false
+	

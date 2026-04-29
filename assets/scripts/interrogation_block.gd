@@ -1,6 +1,6 @@
 extends StaticBody3D
 
-@export var item_path: String = "None"
+@export var item_path: String = "none"
 @export var times: int = 1
 var interacted_texture_path = "res://assets/textures/EmptyBlock.png"
 var interacted = false
@@ -24,8 +24,14 @@ func interact():
 		#$MeshInstance3D.albedo_texture = load(interacted_texture_path)
 
 func spawn_item():
-	var entitiesNode = get_tree().get_first_node_in_group("entitiesNodeParent")
+	if item_path == "none":
+		return
 	var item = load(item_path)
+	if item == null:
+		printerr("Item de ",self, " não foi encontrado.")
+		return
+	var entitiesNode = get_tree().get_first_node_in_group("entitiesNodeParent")
+	
 	var item_inst = item.instantiate() as Node3D
 	entitiesNode.add_child(item_inst)
 	item_inst.position = position
