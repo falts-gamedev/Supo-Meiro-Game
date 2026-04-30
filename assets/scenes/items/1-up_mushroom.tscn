@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://duxtxemmrwxht"]
+
+[ext_resource type="PackedScene" uid="uid://b0bxubal4m0o8" path="res://assets/models/1-up_mushroom.glb" id="1_bkl6a"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_0owrl"]
+radius = 1.3952062
+
+[node name="1-up_mushroom" type="RigidBody3D" unique_id=909354825 groups=["PowerUps"]]
+transform = Transform3D(-3.4969112e-08, 0, 0.8, 0, 0.8, 0, -0.8, 0, -3.4969112e-08, 0, 0, 0)
+collision_layer = 24
+collision_mask = 11
+axis_lock_linear_z = true
+axis_lock_angular_x = true
+axis_lock_angular_y = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1556208113]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.012207031, 0.23604009, -0.044921875)
+shape = SubResource("SphereShape3D_0owrl")
+
+[node name="1-up_mushroom" parent="." unique_id=1357378411 instance=ExtResource("1_bkl6a")]

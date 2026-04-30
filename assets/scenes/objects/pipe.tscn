@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://crd46d0mgxy80"]
+
+[ext_resource type="PackedScene" uid="uid://cugr55853s168" path="res://assets/models/pipe.glb" id="1_44tbf"]
+
+[node name="Node3D" type="Node3D" unique_id=2008029907]
+
+[node name="pipe" parent="." unique_id=1193861238 instance=ExtResource("1_44tbf")]

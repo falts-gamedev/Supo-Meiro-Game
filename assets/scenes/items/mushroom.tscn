@@ -10,6 +10,8 @@ transform = Transform3D(-3.4969112e-08, 0, 0.8, 0, 0.8, 0, -0.8, 0, -3.4969112e-
 collision_layer = 24
 collision_mask = 11
 axis_lock_linear_z = true
+axis_lock_angular_x = true
+axis_lock_angular_y = true
 
 [node name="mushroom" parent="." unique_id=641798153 instance=ExtResource("1_0owrl")]
 visibility_range_end = 30.0

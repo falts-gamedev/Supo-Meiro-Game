@@ -137,3 +137,20 @@ offset_right = 171.0
 offset_bottom = 94.0
 text = "x3"
 label_settings = SubResource("LabelSettings_a5g2a")
+
+[node name="stamina" type="Control" parent="." unique_id=1949750956]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="lifebar" type="ProgressBar" parent="stamina" unique_id=1419716090]
+layout_mode = 0
+offset_left = 944.0
+offset_top = 568.0
+offset_right = 1108.0
+offset_bottom = 576.0
+theme_override_styles/fill = SubResource("StyleBoxFlat_tjl0v")
+step = 1.0
+value = 100.0
+rounded = true
+show_percentage = false
