@@ -1,7 +1,65 @@
 [gd_scene format=3 uid="uid://crd46d0mgxy80"]
 
+[ext_resource type="Script" uid="uid://b52e16ncwiars" path="res://assets/scripts/pipe.gd" id="1_0ls36"]
 [ext_resource type="PackedScene" uid="uid://cugr55853s168" path="res://assets/models/pipe.glb" id="1_44tbf"]
 
-[node name="Node3D" type="Node3D" unique_id=2008029907]
+[sub_resource type="BoxShape3D" id="BoxShape3D_4bga7"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_a1tfd"]
+size = Vector3(2.335, 6.615, 2.325)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hoi3b"]
+transparency = 1
+albedo_color = Color(0, 0, 0, 0.58431375)
+metallic = 1.0
+metallic_specular = 0.0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_k3css"]
+material = SubResource("StandardMaterial3D_hoi3b")
+
+[node name="pipe" type="StaticBody3D" unique_id=405892189]
+collision_mask = 11
+script = ExtResource("1_0ls36")
 
 [node name="pipe" parent="." unique_id=1193861238 instance=ExtResource("1_44tbf")]
+
+[node name="enter_detect" type="Area3D" parent="." unique_id=1617381856 groups=["PlayerCanEnter"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+collision_layer = 64
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="enter_detect" unique_id=420594777]
+shape = SubResource("BoxShape3D_4bga7")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=299474811]
+shape = SubResource("BoxShape3D_a1tfd")
+
+[node name="shadow" type="Node3D" parent="." unique_id=2136360528]
+
+[node name="sombra" type="MeshInstance3D" parent="shadow" unique_id=1042221653]
+transform = Transform3D(2.135, 0, 0, 0, 0.39, 0, 0, 0, 2.135, 0, 2.93, 0)
+mesh = SubResource("CylinderMesh_k3css")
+
+[node name="sombra2" type="MeshInstance3D" parent="shadow" unique_id=277247676]
+transform = Transform3D(2.135, 0, 0, 0, 0.045, 0, 0, 0, 2.135, 0, 3.1185112, 0)
+mesh = SubResource("CylinderMesh_k3css")
+
+[node name="sombra3" type="MeshInstance3D" parent="shadow" unique_id=1593830613]
+transform = Transform3D(2.135, 0, 0, 0, 0.045, 0, 0, 0, 2.135, 0, 3.0463455, 0)
+mesh = SubResource("CylinderMesh_k3css")
+
+[node name="sombra4" type="MeshInstance3D" parent="shadow" unique_id=710179781]
+transform = Transform3D(2.135, 0, 0, 0, 0.045, 0, 0, 0, 2.135, 0, 2.9898396, 0)
+mesh = SubResource("CylinderMesh_k3css")
+
+[node name="sombra5" type="MeshInstance3D" parent="shadow" unique_id=972494696]
+transform = Transform3D(2.135, 0, 0, 0, 0.045, 0, 0, 0, 2.135, 0, 2.9400847, 0)
+mesh = SubResource("CylinderMesh_k3css")
+
+[node name="sombra6" type="MeshInstance3D" parent="shadow" unique_id=210589652]
+transform = Transform3D(2.135, 0, 0, 0, 0.045, 0, 0, 0, 2.135, 0, 2.9095783, 0)
+mesh = SubResource("CylinderMesh_k3css")
+
+[node name="sombra7" type="MeshInstance3D" parent="shadow" unique_id=1422598053]
+transform = Transform3D(2.135, 0, 0, 0, 0.045, 0, 0, 0, 2.135, 0, 2.9146974, 0)
+mesh = SubResource("CylinderMesh_k3css")

@@ -1,7 +1,7 @@
 extends CanvasLayer
 
 @onready var colorrect = $nodes/ColorRect as ColorRect
-@onready var loading_text = $nodes/loading_text as Label
+@onready var loading_indicators = $loading_indicator as Control
 var in_transition: bool = false
 
 func _ready() -> void:
@@ -27,11 +27,12 @@ func change_scene(scene_path: String, ease: String = "none", duration_in:float= 
 	visible = true
 	get_tree().paused = true
 	var tween_in = get_tree().create_tween()
-	var text_tween = get_tree().create_tween()
+	var li_tween = get_tree().create_tween()
 	tween_in.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
-	text_tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	li_tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
 	if loading_indicator:
-		text_tween.tween_property(loading_text, "modulate", Color(1,1,1,1), duration_in)
+		li_tween.tween_property(loading_indicators, "modulate", Color(1,1,1,1), duration_in)
+		$loading_indicator/anim.play("anim")
 	if ease == "in" or ease == "in_out":
 		tween_in.tween_property(colorrect, "color", Color(0,0,0,1), duration_in)
 		await tween_in.finished
@@ -47,16 +48,17 @@ func change_scene(scene_path: String, ease: String = "none", duration_in:float= 
 	await get_tree().scene_changed
 	var tween_out = get_tree().create_tween()
 	tween_out.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
-	var text_tween_out = get_tree().create_tween()
-	text_tween_out.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	var li_tween_out = get_tree().create_tween()
+	li_tween_out.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
 	get_tree().paused = false
 
 	if loading_indicator:
-		text_tween_out.tween_property(loading_text, "modulate", Color(1,1,1,0), duration_out)
+		li_tween_out.tween_property(loading_indicators, "modulate", Color(1,1,1,0), duration_out)
 	if ease == "out" or ease == "in_out":
 		tween_out.tween_property(colorrect, "color", Color(0,0,0,0), duration_out)
 		await tween_out.finished
 	colorrect.color = Color(0,0,0,0)
+	$loading_indicator/anim.stop()
 	in_transition = false
 	visible =false
 	

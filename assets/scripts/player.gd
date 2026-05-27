@@ -4,22 +4,44 @@ extends CharacterBody3D
 @onready var hurtbox = $detecter/CollisionShape3D as CollisionShape3D
 @onready var detecter = $detecter as Area3D
 
+var can_player_enter_pipe: bool = false
 var dead: bool = false
 var can_flip: bool = true
 var can_jumping = true
 var can_dead: bool = true
+var is_walking: bool = false
 var running: bool = false
 var invincible: bool = false
+var locked: bool = false
+var can_friction: bool = true
 
-var speed = 5.0
+var decrease_stamina_speed: = 0.1 # in seconds
+var increase_stamina_speed: = 0.3
+var speed = 20 #5
 var speed_running = 8.0
 var fatigue = 1
-var jump_velocity = 13.0
+var jump_velocity = 18.0 #13
 var friction: float = 8
 var acceleration: float = 10.0
 var jump_max_time: float = 0.3
 var jump_timer: float = 0.0
 var knockback_force: float = 40
+
+func _ready() -> void:
+	Global.finished_intro = false
+	can_friction = false
+	locked = true
+	
+	await get_tree().create_timer(1).timeout
+	
+	velocity = Vector3(5, 18,0)
+	await get_tree().create_timer(0.2).timeout
+	while not is_on_floor():
+		velocity.x = 5
+		await get_tree().process_frame
+	can_friction = true
+	locked = false
+	Global.finished_intro = true
 
 func _physics_process(delta: float) -> void:
 	if position.y < -1 and can_dead:
@@ -28,13 +50,18 @@ func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity += get_gravity() * 2 * delta
 	
-	if Input.is_action_pressed("Run"): # add stamina:
+	if running and is_walking:
+		decrease_stamina()
+	if not running or not is_walking:
+		increase_stamina()
+	
+	if Input.is_action_pressed("Run") and Global.stamina > 5: # add stamina:
 		running = true
 	else:
 		running = false
 
 	# GG pulo 
-	if Input.is_action_just_pressed("Jump") and is_on_floor():
+	if Input.is_action_just_pressed("Jump") and is_on_floor() and not locked:
 		can_jumping = true
 		jump_timer_count()      
 	if Input.is_action_pressed("Jump") and can_jumping:
@@ -46,20 +73,33 @@ func _physics_process(delta: float) -> void:
 		can_jumping = false
 	
 	# Movimento
-	var x_input: float= Input.get_action_strength("MoveRight") - Input.get_action_strength("MoveLeft")
-	var velocity_weight: float = delta * (acceleration if x_input else friction)
+	var x_input: float= 0
+	if not locked:
+		x_input = Input.get_action_strength("MoveRight") - Input.get_action_strength("MoveLeft")
+	var velocity_weight: float = delta * (acceleration if x_input else (friction if can_friction else 1))
 	velocity.x = lerp(velocity.x, x_input*((speed if not running else speed_running)/fatigue), velocity_weight)
-
-	move_and_slide()
 	
-	if velocity.x > 0 and can_flip:
+	if Input.is_action_just_pressed("EnterPipe"):
+		if can_player_enter_pipe:
+			var area = $pipe_detecter.get_overlapping_areas()[0]
+			pipe_enter(area)
+	
+	
+	
+	if x_input != 0:
+		is_walking = true
+	else:
+		is_walking = false
+	
+	if x_input > 0 and can_flip:
 		body.rotation_degrees.y = 75
-	elif velocity.x < 0 and can_flip:
+	elif x_input < 0 and can_flip:
 		body.rotation_degrees.y = -75
-		
+	
 	if Global.life == 0:
 		on_death()
-	
+	move_and_slide()
+
 func _on_detectorr_body_entered(body: Node3D) -> void:
 	if body.is_in_group("PowerUps"):
 		body.queue_free()
@@ -88,7 +128,7 @@ func on_death():
 	$AnimationPlayer.play("on_death")
 	await get_tree().create_timer(6).timeout
 	
-	TransitionScene.change_scene("res://assets/scenes/morteScene.tscn", "none", 1,0,0)
+	TransitionScene.change_scene("res://assets/scenes/morteScene.tscn", "none", 1,0,0, false)
 
 func force_jump(force: String = "medium"):
 	if force == "low":
@@ -198,3 +238,37 @@ func fatigate(duration, force = 4): # fadiga o jogador
 	var tween = get_tree().create_tween()
 	tween.tween_property(self, "fatigue", 1, duration)
 	
+func decrease_stamina():
+	if not $timers/stamina_decreaser_time.is_stopped():
+		return
+	while running or is_walking:
+		$timers/stamina_decreaser_time.start(decrease_stamina_speed)
+		await $timers/stamina_decreaser_time.timeout
+		if running and is_walking: Global.stamina -= 1	
+func increase_stamina():
+	if not $timers/stamina_increase_time.is_stopped():
+		return
+	while running or is_walking:
+		$timers/stamina_increase_time.start(increase_stamina_speed)
+		await $timers/stamina_increase_time.timeout
+		if not running or not is_walking: Global.stamina += 1	
+
+func pipe_enter(area):
+	locked = true
+	invincible = true
+	global_position.x = area.global_position.x
+	body.scale -= Vector3(0.15,0.15,0.15)
+	var piperentertween = get_tree().create_tween()
+	piperentertween.tween_property(body, "global_position", Vector3(body.global_position.x, body.global_position.y-10, body.global_position.z), 2)
+	await piperentertween.finished
+	area.get_parent().player_entered()
+
+func _on_pipe_detecter_area_entered(area: Area3D) -> void:
+	if area.is_in_group("PlayerCanEnter"):
+		can_player_enter_pipe = true
+
+func _on_pipe_detecter_area_exited(area: Area3D) -> void:
+	can_player_enter_pipe = false
+
+func third_person():
+	$body/MeshInstance3D.transparency = 1

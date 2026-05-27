@@ -28,10 +28,17 @@ func played_video(data, video: VideoStreamPlayer):
 		while video.stream_position < data[sub][0]:
 			if get_tree().paused: return
 			await get_tree().process_frame
-		$debug.text = str(video.stream_position, " ", data[sub][2])
+		$debug.text = str(video.stream_position, ", ", data[sub][2])
 		subtitle_text.text = tr(data[sub][2])
 		while video.stream_position < data[sub][1]:
 			if get_tree().paused: return
 			await get_tree().process_frame
-		$debug.text = str(video.get_stream_position(), " ", data[sub][2])
+		subtitle_text.text = ""
+		$debug.text = str(video.stream_position, ", ", data[sub][2])
+		
+
+func speech(text, duration):
+	subtitle_text.text = tr(text)
+	await get_tree().create_timer(duration).timeout
+	if subtitle_text == tr(text):
 		subtitle_text.text = ""

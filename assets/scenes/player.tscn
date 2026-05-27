@@ -79,9 +79,21 @@ point_count = 2
 [sub_resource type="BoxShape3D" id="BoxShape3D_4wcc8"]
 size = Vector3(1.7529297, 0.2, 1.91)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_8sknh"]
+size = Vector3(1.6108398, 0.14552307, 0.82769775)
+
+[sub_resource type="Animation" id="Animation_8sknh"]
+resource_name = "intro"
+length = 3.0
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_0gfpk"]
+_data = {
+&"intro": SubResource("Animation_8sknh")
+}
+
 [node name="player" type="CharacterBody3D" unique_id=901680893]
 collision_layer = 2
-collision_mask = 5
+collision_mask = 69
 axis_lock_linear_z = true
 script = ExtResource("1_s027a")
 
@@ -143,6 +155,28 @@ shape = SubResource("BoxShape3D_4wcc8")
 stream = ExtResource("5_8sknh")
 volume_db = -10.0
 
-[connection signal="area_entered" from="detecter" to="." method="_on_detectorr_area_entered"]
+[node name="timers" type="Node" parent="." unique_id=2044506197]
+
+[node name="stamina_decreaser_time" type="Timer" parent="timers" unique_id=1692267037]
+
+[node name="stamina_increase_time" type="Timer" parent="timers" unique_id=494478373]
+
+[node name="pipe_detecter" type="Area3D" parent="." unique_id=1200496858]
+collision_layer = 2
+collision_mask = 64
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="pipe_detecter" unique_id=603266555]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0026855469, 0.019615173, -0.008453369)
+shape = SubResource("BoxShape3D_8sknh")
+
+[node name="AnimationPlayer2" type="AnimationPlayer" parent="." unique_id=344736869]
+libraries/ = SubResource("AnimationLibrary_0gfpk")
+
+[node name="cam_pos" type="Node3D" parent="." unique_id=597408689]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.048798, 2.459942, 0)
+
+[connection signal="area_entered" from="detecter" to="." method="_on_detector_area_entered"]
 [connection signal="body_entered" from="detecter" to="." method="_on_detectorr_body_entered"]
 [connection signal="body_entered" from="head_detecter" to="." method="_on_head_detecter_body_entered"]
+[connection signal="area_entered" from="pipe_detecter" to="." method="_on_pipe_detecter_area_entered"]
+[connection signal="area_exited" from="pipe_detecter" to="." method="_on_pipe_detecter_area_exited"]
