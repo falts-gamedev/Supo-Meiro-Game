@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://bbb54hswx3la3"]
+
+[ext_resource type="Texture2D" uid="uid://bsgfndj84hys5" path="res://assets/textures/paper notice texture.png" id="1_pk2h1"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2p4wo"]
+transparency = 1
+cull_mode = 2
+albedo_texture = ExtResource("1_pk2h1")
+uv1_scale = Vector3(1, 0.976, 1)
+uv1_offset = Vector3(0, -0.005, 0)
+texture_filter = 0
+texture_repeat = false
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_gjxlw"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jwfje"]
+size = Vector3(2.1, 0.145, 1.495)
+
+[node name="paper" type="Area3D" unique_id=1337572274 groups=["ReadPaper"]]
+collision_layer = 128
+collision_mask = 2
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=49237524]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.74, 0, 0, -0.009672254)
+material_override = SubResource("StandardMaterial3D_2p4wo")
+mesh = SubResource("PlaneMesh_gjxlw")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=698665421]
+shape = SubResource("BoxShape3D_jwfje")

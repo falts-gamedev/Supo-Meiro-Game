@@ -20,7 +20,7 @@ func enter_scene(duration_out: float = 1):
 	visible = false
 	colorrect.color = Color(0,0,0,0)
 
-func change_scene(scene_path: String, ease: String = "none", duration_in:float= 0, duration: float = 1,duration_out: float=0, loading_indicator: bool = true):
+func change_scene(scene_path: String, ease: String = "none", duration_in:float= 0, duration: float = 1,duration_out: float=0, loading_indicator: bool = true, await_end_transition_to_unpause: bool = true):
 	if in_transition:
 		return
 	in_transition = true
@@ -46,11 +46,14 @@ func change_scene(scene_path: String, ease: String = "none", duration_in:float= 
 	await get_tree().create_timer(duration).timeout
 	get_tree().change_scene_to_packed(loaded_scene)
 	await get_tree().scene_changed
+	if not await_end_transition_to_unpause:
+		get_tree().paused = false
 	var tween_out = get_tree().create_tween()
 	tween_out.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
 	var li_tween_out = get_tree().create_tween()
 	li_tween_out.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
-	get_tree().paused = false
+	if await_end_transition_to_unpause:
+		get_tree().paused = false
 
 	if loading_indicator:
 		li_tween_out.tween_property(loading_indicators, "modulate", Color(1,1,1,0), duration_out)

@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://bvxjecgvt1dgt"]
+
+[ext_resource type="PackedScene" uid="uid://4pgm6w8vtgso" path="res://assets/models/dead_tree.glb" id="1_1a6jq"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_86e60"]
+margin = 0.0
+height = 15.108275
+radius = 1.39
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_1a6jq"]
+margin = 0.0
+height = 5.2292256
+radius = 1.111
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_i5tq1"]
+margin = 0.0
+height = 3.99501
+radius = 0.85
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_knssm"]
+margin = 0.0
+height = 3.99501
+radius = 0.82
+
+[node name="dead_tree" unique_id=1990253090 instance=ExtResource("1_1a6jq")]
+
+[node name="Cilindro" parent="." index="0" unique_id=344140612]
+visibility_range_end = 60.0
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Cilindro" index="0" unique_id=1625353984]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cilindro/StaticBody3D" index="0" unique_id=60365355]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.8146377, 0)
+shape = SubResource("CylinderShape3D_86e60")
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="Cilindro/StaticBody3D" index="1" unique_id=2145028758]
+transform = Transform3D(0.94861704, 0.31642732, 0, -0.31642732, 0.94861704, 0, 0, 0, 1, -1.5854452, -1.1296185, 0)
+shape = SubResource("CylinderShape3D_1a6jq")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Cilindro/StaticBody3D" index="2" unique_id=380062871]
+transform = Transform3D(0.7672769, -0.6240381, 0.1478614, 0.6309737, 0.7758042, 0, -0.114711404, 0.09329655, 0.9890087, 1.8932474, -2.0457196, -0.023502678)
+shape = SubResource("CylinderShape3D_i5tq1")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="Cilindro/StaticBody3D" index="3" unique_id=555525875]
+transform = Transform3D(-0.026934415, -0.057272498, -0.99799657, 0.98501784, 0.1686023, -0.03625975, 0.17034113, -0.98401964, 0.051873323, -0.10347853, -2.4849124, 2.3105655)
+shape = SubResource("CylinderShape3D_knssm")

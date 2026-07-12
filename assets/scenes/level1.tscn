@@ -1406,7 +1406,7 @@ enterble = false
 
 [node name="pipe6" parent="scene/objects" unique_id=1193336023 instance=ExtResource("11_egbb6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 302, 3, 0)
-scene_path = "res://assets/scenes/configs/select_language.tscn"
+scene_path = "res://assets/scenes/level2.tscn"
 
 [node name="pipe5" parent="scene/objects" unique_id=1548377598 instance=ExtResource("11_egbb6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 122, 2, 0)

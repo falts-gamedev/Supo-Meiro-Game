@@ -18,19 +18,24 @@ func _process(delta: float) -> void:
 		position.x = clamp(lerpf(position.x, target.position.x, smooth * delta), min_x, max_x)
 	if can_head:
 		global_position = %player.get_node("cam_pos").global_position
-		rotation =  -%player.get_node("body").rotation
+		rotation_degrees =  -%player.get_node("body").rotation_degrees + Vector3(0, 15, 0)
 
 func header():
 	if in_head:
 		return
+	%player.locked = true
 	in_head = true
 	var tween_pos = get_tree().create_tween()
 	tween_pos.set_ease(Tween.EASE_IN_OUT)
 	var tween_rot = get_tree().create_tween()
-	tween_pos.tween_property(self, "global_position", %player.get_node("cam_pos").global_position, 4)
-	tween_rot.tween_property(self, "rotation_degrees", Vector3(0, -90,0), 6)
+	tween_pos.tween_property(self, "position", %player.get_node("cam_pos").global_position, 4)
+	tween_rot.tween_property(self, "rotation_degrees", Vector3(0, -90,0), 4)
 	await tween_rot.finished
 	can_head = true
+	
 	%player.third_person()
 	$"../../AnimationPlayer".play("intro")
 	return
+
+func dead():
+	TransitionScene.change_scene("res://assets/scenes/map_3d.tscn", "in_out", 0.5, 6, 1, false, false)

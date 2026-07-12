@@ -1,0 +1,152 @@
+[gd_scene format=3 uid="uid://l1jn0lwtxjg"]
+
+[ext_resource type="Script" uid="uid://caoafcd2ym8qc" path="res://assets/credits/credits.gd" id="1_t2o2c"]
+[ext_resource type="Texture2D" uid="uid://cklexcl5fl2g2" path="res://assets/sprites/meiros-head.png" id="1_vb0ik"]
+[ext_resource type="Texture2D" uid="uid://c3xkm5t6sr7tr" path="res://assets/sprites/green-screen-removed.png" id="2_t2o2c"]
+
+[sub_resource type="Animation" id="Animation_dvqpl"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("RichTextLabel:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(256, 656)]
+}
+
+[sub_resource type="Animation" id="Animation_xtly0"]
+resource_name = "creditis_roll"
+length = 30.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("RichTextLabel:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 30),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(256, 656), Vector2(256, -536)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_lr4pg"]
+_data = {
+&"RESET": SubResource("Animation_dvqpl"),
+&"creditis_roll": SubResource("Animation_xtly0")
+}
+
+[node name="credits" type="Control" unique_id=1376345234]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_t2o2c")
+
+[node name="bg" type="ColorRect" parent="." unique_id=715866953]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="bg" unique_id=1385227884]
+position = Vector2(128, -64)
+amount = 6
+texture = ExtResource("1_vb0ik")
+lifetime = 7.0
+direction = Vector2(0, 1)
+spread = 11.25
+gravity = Vector2(0, 0)
+initial_velocity_min = 120.0
+initial_velocity_max = 120.0
+angular_velocity_min = -427.5
+angular_velocity_max = 393.75
+scale_amount_min = 0.1
+scale_amount_max = 0.2
+
+[node name="CPUParticles2D2" type="CPUParticles2D" parent="bg" unique_id=516423427]
+position = Vector2(1016, -56)
+amount = 6
+texture = ExtResource("2_t2o2c")
+lifetime = 7.0
+direction = Vector2(0, 1)
+spread = 11.25
+gravity = Vector2(0, 0)
+initial_velocity_min = 120.0
+initial_velocity_max = 120.0
+angular_velocity_min = -427.5
+angular_velocity_max = 393.75
+scale_amount_min = 0.1
+scale_amount_max = 0.2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=2029568711]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -320.0
+offset_top = 332.0
+offset_right = 320.0
+offset_bottom = 1492.0
+grow_horizontal = 2
+grow_vertical = 2
+bbcode_enabled = true
+text = "[wave][b]Thanks for playing! :)[/b][/wave]
+
+[color=aqua][b]Development[/b][/color]
+Falts (formerly JC)[font_size=10]
+[url]https://youtube.com/@jc_devs-q1n[/url]
+Discord: jcgamerdev
+[/font_size]
+
+[color=aqua][b]Assets[/b][/color]
+• Super Mario Bros. (Nintendo)
+
+• \"Low Poly: Dead Tree\" by ClintonAbbott.Art
+Licensed under CC BY 4.0 Source:
+[url]https://sketchfab.com/3d-models/low-poly-dead-tree-addc2aef9e534a93a8798320fea440ef[/url]
+
+• Sasha M 
+[url]https://youtube.com/@sasham817[/url]
+
+[color=aqua][b]Tools[/b][/color]
+Engine: Godot 4.6
+3D Models: Blender
+Pixel Art: Aseprite
+
+
+
+
+
+
+
+
+
+
+
+[center]
+All rights reserved © 2026 Bostola Studios
+
+[img width=90]res://assets/sprites/meiros-head.png[/img]: \"Thanks for playing my game!\"
+[/center]
+
+Exit [ESC] / Restart [R]"
+horizontal_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1870689549]
+libraries/ = SubResource("AnimationLibrary_lr4pg")
+autoplay = &"creditis_roll"
+
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]

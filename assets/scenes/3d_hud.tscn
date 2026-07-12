@@ -1,0 +1,227 @@
+[gd_scene format=3 uid="uid://bdgbv02hxegx6"]
+
+[ext_resource type="Texture2D" uid="uid://cxk0oc46yjtwd" path="res://assets/textures/paper.png" id="1_5pc8p"]
+[ext_resource type="Script" uid="uid://bddcej4aj6vwn" path="res://assets/scripts/3d_hud.gd" id="1_pc0ju"]
+[ext_resource type="FontFile" uid="uid://khtqvdd8dlli" path="res://assets/fonts/VCR_OSD_MONO_1.001.ttf" id="3_dhefv"]
+[ext_resource type="Texture2D" uid="uid://6lft6p3ujnu2" path="res://assets/sprites/crosshead_action.png" id="4_6cllt"]
+[ext_resource type="Texture2D" uid="uid://dwsxyjdtlecpi" path="res://assets/sprites/crosshead.png" id="5_us3kk"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_6cllt"]
+font = ExtResource("3_dhefv")
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_lgo5a"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_6cllt")
+}],
+"loop": true,
+"name": &"action",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_us3kk")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="Animation" id="Animation_6cllt"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_lgo5a"]
+resource_name = "dying"
+length = 5.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.93333334, 1.9666667, 3.0333333, 4, 5),
+"transitions": PackedFloat32Array(0.5, 1, 2, 0.5, -2, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0.3254902), Color(1, 1, 1, 0.12156863), Color(1, 1, 1, 0.64705884), Color(1, 1, 1, 0.3529412), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_us3kk"]
+resource_name = "waking"
+length = 3.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 2.2, 3),
+"transitions": PackedFloat32Array(-2, -2, -2, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0.34509805), Color(1, 1, 1, 0.50980395), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_lgo5a"]
+_data = {
+&"RESET": SubResource("Animation_6cllt"),
+&"dying": SubResource("Animation_lgo5a"),
+&"waking": SubResource("Animation_us3kk")
+}
+
+[node name="3d_hud" type="Control" unique_id=1905754010]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_pc0ju")
+
+[node name="paper" type="TextureRect" parent="." unique_id=967214649]
+visible = false
+layout_mode = 0
+offset_left = 8.0
+offset_top = 24.0
+offset_right = 136.0
+offset_bottom = 152.0
+texture = ExtResource("1_5pc8p")
+
+[node name="paper2" type="TextureRect" parent="." unique_id=1524841449]
+visible = false
+layout_mode = 0
+offset_left = 50.0
+offset_top = 24.0
+offset_right = 178.0
+offset_bottom = 152.0
+texture = ExtResource("1_5pc8p")
+
+[node name="paper3" type="TextureRect" parent="." unique_id=1826608451]
+visible = false
+layout_mode = 0
+offset_left = 88.0
+offset_top = 25.0
+offset_right = 216.0
+offset_bottom = 153.0
+texture = ExtResource("1_5pc8p")
+
+[node name="paper4" type="TextureRect" parent="." unique_id=2041336536]
+visible = false
+layout_mode = 0
+offset_left = 133.0
+offset_top = 25.0
+offset_right = 261.0
+offset_bottom = 153.0
+texture = ExtResource("1_5pc8p")
+
+[node name="paper5" type="TextureRect" parent="." unique_id=1417024308]
+visible = false
+layout_mode = 0
+offset_left = 172.0
+offset_top = 24.0
+offset_right = 300.0
+offset_bottom = 152.0
+texture = ExtResource("1_5pc8p")
+
+[node name="papers" type="Label" parent="." unique_id=355252490]
+layout_mode = 0
+offset_left = 23.0
+offset_top = 23.0
+offset_right = 98.0
+offset_bottom = 46.0
+text = "T_PAPERS"
+label_settings = SubResource("LabelSettings_6cllt")
+
+[node name="stamina" type="Control" parent="." unique_id=1270248659]
+anchors_preset = 0
+offset_left = 13.0
+offset_top = 606.0
+offset_right = 250.0
+offset_bottom = 646.0
+
+[node name="ProgressBar" type="ProgressBar" parent="stamina" unique_id=1667709540]
+modulate = Color(0, 1, 0, 1)
+layout_mode = 0
+offset_right = 360.0
+offset_bottom = 29.405
+scale = Vector2(0.755, 0.755)
+value = 8.0
+rounded = true
+show_percentage = false
+
+[node name="cross" type="AnimatedSprite2D" parent="." unique_id=1135824054]
+position = Vector2(576, 324)
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_lgo5a")
+animation = &"action"
+
+[node name="Label" type="Label" parent="." unique_id=662499007]
+layout_mode = 0
+offset_left = 409.0
+offset_top = 19.0
+offset_right = 1075.0
+offset_bottom = 42.0
+text = "wwww"
+horizontal_alignment = 2
+
+[node name="Label2" type="Label" parent="." unique_id=1791027936]
+layout_mode = 0
+offset_left = 409.0
+offset_top = 57.0
+offset_right = 1075.0
+offset_bottom = 80.0
+text = "wwww"
+horizontal_alignment = 2
+
+[node name="Label3" type="Label" parent="." unique_id=14862723]
+layout_mode = 0
+offset_left = 409.0
+offset_top = 83.0
+offset_right = 1075.0
+offset_bottom = 106.0
+text = "wwww"
+horizontal_alignment = 2
+
+[node name="Label4" type="Label" parent="." unique_id=553754613]
+layout_mode = 0
+offset_left = 408.0
+offset_top = 109.0
+offset_right = 1074.0
+offset_bottom = 132.0
+text = "wwww"
+horizontal_alignment = 2
+
+[node name="Label5" type="Label" parent="." unique_id=411158273]
+layout_mode = 0
+offset_left = 407.0
+offset_top = 142.0
+offset_right = 1073.0
+offset_bottom = 165.0
+text = "wwww"
+horizontal_alignment = 2
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=84535867]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="ColorRect" unique_id=238825585]
+libraries/ = SubResource("AnimationLibrary_lgo5a")

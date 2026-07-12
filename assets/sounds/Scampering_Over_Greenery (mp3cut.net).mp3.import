@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bco2an3uy5f2d"
+path="res://.godot/imported/Scampering_Over_Greenery (mp3cut.net).mp3-7cab620b322e3e2a8fd805e3b573e355.mp3str"
+
+[deps]
+
+source_file="res://assets/sounds/Scampering_Over_Greenery (mp3cut.net).mp3"
+dest_files=["res://.godot/imported/Scampering_Over_Greenery (mp3cut.net).mp3-7cab620b322e3e2a8fd805e3b573e355.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

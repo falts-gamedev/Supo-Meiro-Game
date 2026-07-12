@@ -1,0 +1,118 @@
+[gd_scene format=3 uid="uid://bo15erwj25v4"]
+
+[ext_resource type="Script" uid="uid://ksir3q0nxka" path="res://assets/scripts/read_paper.gd" id="1_ok17n"]
+[ext_resource type="Texture2D" uid="uid://dru7qrx7oabpa" path="res://assets/textures/paper notice sprite.png" id="2_pcvs3"]
+[ext_resource type="FontFile" uid="uid://khtqvdd8dlli" path="res://assets/fonts/VCR_OSD_MONO_1.001.ttf" id="3_rfg56"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_44svg"]
+font = ExtResource("3_rfg56")
+
+[sub_resource type="LabelSettings" id="LabelSettings_y2w0l"]
+font = ExtResource("3_rfg56")
+
+[sub_resource type="Animation" id="Animation_dov5x"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TextureRect:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_v72qa"]
+resource_name = "enter"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TextureRect:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_upq6i"]
+resource_name = "exit"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TextureRect:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_voj0d"]
+_data = {
+&"RESET": SubResource("Animation_dov5x"),
+&"enter": SubResource("Animation_v72qa"),
+&"exit": SubResource("Animation_upq6i")
+}
+
+[node name="read_paper" type="Control" unique_id=1174988073]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ok17n")
+metadata/_edit_horizontal_guides_ = [8.0]
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=233182212]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 256.0
+offset_top = 136.0
+offset_right = -256.0
+offset_bottom = -120.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_pcvs3")
+stretch_mode = 5
+
+[node name="Panel" type="Panel" parent="TextureRect" unique_id=1565552243]
+layout_mode = 0
+offset_left = 56.0
+offset_top = 64.0
+offset_right = 576.0
+offset_bottom = 344.0
+
+[node name="Label" type="Label" parent="TextureRect" unique_id=861698921]
+layout_mode = 0
+offset_left = 64.0
+offset_top = 72.0
+offset_right = 584.0
+offset_bottom = 328.0
+text = "T_PAPER_MESSAGE"
+label_settings = SubResource("LabelSettings_44svg")
+autowrap_mode = 3
+
+[node name="Label2" type="Label" parent="TextureRect" unique_id=1046405704]
+layout_mode = 0
+offset_left = 56.0
+offset_top = 416.0
+offset_right = 585.0
+offset_bottom = 439.0
+text = "T_EXIT"
+label_settings = SubResource("LabelSettings_y2w0l")
+horizontal_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1407389475]
+libraries/ = SubResource("AnimationLibrary_voj0d")

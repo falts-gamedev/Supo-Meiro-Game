@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://d1it85uw0jdsd" path="res://assets/scenes/player.tscn" id="12_ht5w0"]
 [ext_resource type="PackedScene" uid="uid://ciasju2ddkg6y" path="res://assets/scenes/enemies/boomba.tscn" id="13_himvh"]
 [ext_resource type="Script" uid="uid://c2u3ivtnnukcb" path="res://assets/scripts/speech_trigger.gd" id="14_rwl0n"]
+[ext_resource type="Texture2D" uid="uid://bx1qcudlatryj" path="res://assets/textures/monster.png" id="15_rwl0n"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_5aext"]
 sky_top_color = Color(0.3192081, 0.3212714, 1, 1)
@@ -34,8 +35,11 @@ sky = SubResource("Sky_3w2km")
 ambient_light_color = Color(0.3515629, 0.3515629, 0.35156286, 1)
 ambient_light_sky_contribution = 0.0
 fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0, 0, 0, 1)
 fog_density = 0.0
 fog_sky_affect = 0.0
+fog_depth_begin = 0.0
 fog_depth_end = 10.0
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_yl2ut"]
@@ -49,6 +53,14 @@ size = Vector3(8, 12, 7)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_5v7py"]
 size = Vector3(1, 11, 3)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_lp3js"]
+size = Vector2(2, 2.86)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sm381"]
+transparency = 1
+cull_mode = 2
+albedo_texture = ExtResource("15_rwl0n")
 
 [sub_resource type="Animation" id="Animation_sllky"]
 length = 0.001
@@ -76,10 +88,34 @@ tracks/1/keys = {
 "update": 0,
 "values": [Vector3(0, 0, 0)]
 }
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("monster:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(297.9704, 5.5162783, -1.3553524)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("sounds/music:volume_db")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
 
 [sub_resource type="Animation" id="Animation_n7l4f"]
 resource_name = "intro"
-length = 15.3
+length = 18.0
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -104,12 +140,60 @@ tracks/1/keys = {
 "update": 0,
 "values": [Vector3(0, 0, 0), Vector3(0, 0.5462881, 0), Vector3(0, -0.5235988, 0), Vector3(0, 0, 0)]
 }
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("monster:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(15.015001, 15.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(297.97, 5.516, 0), Vector3(277.97, 5.516, 0)]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("scene/Camera")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(15.4),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"dead"
+}]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("sounds/music:volume_db")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.73333335),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, -80.0]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_wv8k2"]
 _data = {
 &"RESET": SubResource("Animation_sllky"),
 &"intro": SubResource("Animation_n7l4f")
 }
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rt3t0"]
+transparency = 1
+albedo_color = Color(0, 0, 0, 0.5882353)
+
+[sub_resource type="BoxMesh" id="BoxMesh_g5fgl"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5v7py"]
+transparency = 1
+albedo_color = Color(0, 0, 0, 1)
 
 [node name="level2" type="Node3D" unique_id=1632278875]
 script = ExtResource("1_ooq7a")
@@ -1927,7 +2011,7 @@ axis_lock_angular_y = true
 [node name="areas" type="Node3D" parent="." unique_id=2114010393]
 
 [node name="fog_activate_area" type="Area3D" parent="areas" unique_id=848371395]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 261, 5, 0)
 collision_layer = 64
 collision_mask = 2
 
@@ -1935,10 +2019,22 @@ collision_mask = 2
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 1.5, -1)
 shape = SubResource("BoxShape3D_yl2ut")
 
-[node name="fog_off_area2" type="Area3D" parent="areas" unique_id=371562507]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 5, 0)
+[node name="fog_activate_area2" type="Area3D" parent="areas" unique_id=2112695773]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 236, 5, 0)
 collision_layer = 64
 collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="areas/fog_activate_area2" unique_id=457261071]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 1.5, -1)
+shape = SubResource("BoxShape3D_yl2ut")
+
+[node name="fog_off_area2" type="Area3D" parent="areas" unique_id=371562507]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 5, 0)
+visible = false
+collision_layer = 64
+collision_mask = 2
+monitoring = false
+monitorable = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="areas/fog_off_area2" unique_id=372860682]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 1.5, -1)
@@ -1975,9 +2071,63 @@ text = "SPEECH_2"
 [node name="CollisionShape3D" type="CollisionShape3D" parent="areas/speech_triggers/speech_trigger2" unique_id=2142867198]
 shape = SubResource("BoxShape3D_5v7py")
 
+[node name="monster" type="MeshInstance3D" parent="." unique_id=1470959966]
+transform = Transform3D(-1.3113416e-07, 3, -1.3113416e-07, 0, -1.3113416e-07, -3, -3, -1.3113416e-07, 5.7320566e-15, 297.9704, 5.5162783, -1.3553524)
+mesh = SubResource("PlaneMesh_lp3js")
+surface_material_override/0 = SubResource("StandardMaterial3D_sm381")
+
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1093405307]
 libraries/ = SubResource("AnimationLibrary_wv8k2")
 
+[node name="shadow" type="Node3D" parent="." unique_id=677116160]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 290.26196, 0, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="shadow" unique_id=1085151465]
+transform = Transform3D(20, 0, 0, 0, 20, 0, 0, 0, 50, 4, 7, 0)
+material_override = SubResource("StandardMaterial3D_rt3t0")
+mesh = SubResource("BoxMesh_g5fgl")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="shadow" unique_id=268070535]
+transform = Transform3D(20, 0, 0, 0, 20, 0, 0, 0, 50, 4.5, 7, 0)
+material_override = SubResource("StandardMaterial3D_rt3t0")
+mesh = SubResource("BoxMesh_g5fgl")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="shadow" unique_id=1769613795]
+transform = Transform3D(20, 0, 0, 0, 20, 0, 0, 0, 50, 5, 7, 0)
+material_override = SubResource("StandardMaterial3D_rt3t0")
+mesh = SubResource("BoxMesh_g5fgl")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="shadow" unique_id=1283832047]
+transform = Transform3D(20, 0, 0, 0, 20, 0, 0, 0, 50, 5.5, 7, 0)
+material_override = SubResource("StandardMaterial3D_rt3t0")
+mesh = SubResource("BoxMesh_g5fgl")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="shadow" unique_id=1195445348]
+transform = Transform3D(20, 0, 0, 0, 20, 0, 0, 0, 50, 6, 7, 0)
+material_override = SubResource("StandardMaterial3D_rt3t0")
+mesh = SubResource("BoxMesh_g5fgl")
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="shadow" unique_id=1441941135]
+transform = Transform3D(20, 0, 0, 0, 20, 0, 0, 0, 50, 6.5, 7, 0)
+material_override = SubResource("StandardMaterial3D_rt3t0")
+mesh = SubResource("BoxMesh_g5fgl")
+
+[node name="MeshInstance3D7" type="MeshInstance3D" parent="shadow" unique_id=1687479131]
+transform = Transform3D(20, 0, 0, 0, 20, 0, 0, 0, 50, 7, 7, 0)
+material_override = SubResource("StandardMaterial3D_rt3t0")
+mesh = SubResource("BoxMesh_g5fgl")
+
+[node name="MeshInstance3D8" type="MeshInstance3D" parent="shadow" unique_id=1342549092]
+transform = Transform3D(20, 0, 0, 0, 20, 0, 0, 0, 50, 7.5, 7, 0)
+material_override = SubResource("StandardMaterial3D_5v7py")
+mesh = SubResource("BoxMesh_g5fgl")
+
+[node name="MeshInstance3D9" type="MeshInstance3D" parent="shadow" unique_id=1613132838]
+transform = Transform3D(20, 0, 0, 0, 20, 0, 0, 0, 50, 8, 7, 0)
+material_override = SubResource("StandardMaterial3D_rt3t0")
+mesh = SubResource("BoxMesh_g5fgl")
+
 [connection signal="body_entered" from="areas/fog_activate_area" to="." method="_on_fog_activate_area_body_entered"]
+[connection signal="body_entered" from="areas/fog_activate_area2" to="." method="_on_fog_activate_area_2_body_entered"]
 [connection signal="body_entered" from="areas/fog_off_area2" to="." method="_on_fog_off_area_2_body_entered"]
 [connection signal="area_entered" from="areas/cam_in_trigger" to="." method="_on_cam_in_trigger_area_entered"]

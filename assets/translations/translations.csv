@@ -1,7 +1,9 @@
 ,pt_BR,en_US,es_ES
 T_SELECT_LANG,Selecione seu idioma preferido,Choose your preferred language,Seleccione tu idioma preferido
 T_SKIP,Pular,Skip,Saltar
+T_EXIT,Pressione [ESC] para sair,Press [ESC] to exit,Pressiona [ESC] para salir.
 T_SKIP_MESSAGE,Segure [ENTER] para pular,Hold [ENTER] to skip,Presiona [ENTER] para saltar
+T_PAPERS,Papéis: ,Papers: ,Papelas: 
 S_A1,Inicializando...,,Inicializando...
 S_A2,Algumas tentativas depois...,,Unos intentos depués...
 S_A3,Meiro: Vamus lah,Meiro: Vamonoss
@@ -10,5 +12,34 @@ S_A5,"Por favor, permaneça em espera",,"Por favor, permanezca en espera"
 T_LOADING,Carregando...,Loading...,Cargando...
 T_SAVE_LANG,Pressione [ENTER] para prosseguir,Press [ENTER] to continue,Presiona [ENTER] para continuar
 SPEECH_1,Meiro: O que tá acontecendo?, Meiro: What´s happen?, Meiro: O que estas aconteciendo?
-SPEECH_2,Meiro: O que é isso!?,Meiro: What fuck?, Meiro: O
+SPEECH_2,Meiro: O que é isso!?,Meiro: What fuck?, Meiro: Que porras?
 SPEECH_3,Meiro: AAAAAAAAGH!,Meiro: AAAAAAAAGH!,Meiro: AAAAAAAAGH!
+SPEECH_4,"Meiro: Ótimo, peguei os 5 papéis, hora de voltar para aquela cabana", "Meiro: Nice. I got all 5 papers. Time to head back to that cabin", "Genial, ya tengo los 5 papeles. Hora de volver a aquella cabaña."
+SPEECH_5,"Meiro: Essa floresta é grande, preciso ficar atento para lembrar o caminho de volta.", "Meiro: This florest is huge. I need to pay attention so I can remember the way back.", "Este bosque es enorme. Tengo que estar atento para recordar el camino de regreso."
+SPEECH_6,"Meiro: Arghhh... Mas o quê?! Onde estou?!","Meiro: Arghhh... What?! Where am I?!","Meiro: ¡Arghhh! ¿Qué?! ¿Dónde estoy?!"
+SPEECH_7,"Meiro: Ehh, alguém está aí? Já peguei os 5 papéis...","Meiro: Uh... Is anyone there? I've already collected all 5 papers...","Meiro: Eh... ¿Hay alguien ahí? Ya recogí los 5 papeles..."
+SPEECH_8,"Meiro: ARGHHH!","Meiro: ARGHHH!","Meiro: ¡ARGHHH!"
+SPEECH_9,"Meiro: Por favor, não!","Meiro: Please, no!","Meiro: ¡Por favor, no!"
+SPEECH_10,"Argh...","Argh...","Argh..."
+T_PAPER_MESSAGE,"Encontre os 5 papéis escondidos na floresta. 
+Mas cuidado, você não está sozinho. 
+
+Não ligue a lanterna por muito tempo e não faça barulho, ele te vê.
+
+
+
+ - ???","Find the 5 papers hidden in the forest.
+But be careful, you're not alone.
+
+Don't keep your flashlight on for too long and don't make noise, he can see you.
+
+
+
+- ???","Encuentra los 5 papeles escondidos en el bosque.
+Pero ten cuidado, no estás solo.
+
+No enciendas la linterna por mucho tiempo y no hagas ruido, él te ve.
+
+
+
+- ???"

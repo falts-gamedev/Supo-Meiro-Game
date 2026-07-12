@@ -15,6 +15,15 @@ var cutscene1: Dictionary={
 func _ready() -> void:
 	pass # Replace with function body.
 
+func speech(text, duration, read_sound: bool = false):
+	subtitle_text.show()
+	subtitle_text.text = tr(text)
+	$mario_speech_sound.play()
+	await get_tree().create_timer(duration).timeout
+	$mario_speech_sound.stop()
+	if subtitle_text.text == tr(text):
+		subtitle_text.text = ""
+		subtitle_text.hide()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -35,10 +44,3 @@ func played_video(data, video: VideoStreamPlayer):
 			await get_tree().process_frame
 		subtitle_text.text = ""
 		$debug.text = str(video.stream_position, ", ", data[sub][2])
-		
-
-func speech(text, duration):
-	subtitle_text.text = tr(text)
-	await get_tree().create_timer(duration).timeout
-	if subtitle_text == tr(text):
-		subtitle_text.text = ""
