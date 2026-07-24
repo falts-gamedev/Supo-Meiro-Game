@@ -2050,13 +2050,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 222.5, 1.5, -1)
 shape = SubResource("BoxShape3D_g5fgl")
 
 [node name="speech_triggers" type="Node3D" parent="areas" unique_id=278658571]
+script = ExtResource("14_rwl0n")
 
 [node name="speech_trigger" type="Area3D" parent="areas/speech_triggers" unique_id=1928862126]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 195, 4, 0)
 collision_layer = 64
 collision_mask = 2
-script = ExtResource("14_rwl0n")
-text = "SPEECH_1"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="areas/speech_triggers/speech_trigger" unique_id=492548931]
 shape = SubResource("BoxShape3D_5v7py")
@@ -2065,8 +2064,6 @@ shape = SubResource("BoxShape3D_5v7py")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 255, 4, 0)
 collision_layer = 64
 collision_mask = 2
-script = ExtResource("14_rwl0n")
-text = "SPEECH_2"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="areas/speech_triggers/speech_trigger2" unique_id=2142867198]
 shape = SubResource("BoxShape3D_5v7py")
@@ -2131,3 +2128,4 @@ mesh = SubResource("BoxMesh_g5fgl")
 [connection signal="body_entered" from="areas/fog_activate_area2" to="." method="_on_fog_activate_area_2_body_entered"]
 [connection signal="body_entered" from="areas/fog_off_area2" to="." method="_on_fog_off_area_2_body_entered"]
 [connection signal="area_entered" from="areas/cam_in_trigger" to="." method="_on_cam_in_trigger_area_entered"]
+[connection signal="body_entered" from="areas/speech_triggers/speech_trigger" to="areas/speech_triggers" method="_on_speech_trigger_body_entered"]

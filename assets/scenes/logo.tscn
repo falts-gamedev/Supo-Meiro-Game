@@ -11,34 +11,18 @@ font_size = 83
 font = ExtResource("1_mx1ex")
 font_size = 75
 
-[node name="Control" type="Control" unique_id=809029451]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="ColorRect" type="ColorRect" parent="." unique_id=1670103974]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0, 0, 0, 1)
+[node name="Node2D" type="Node2D" unique_id=877565227]
 
 [node name="Label" type="Label" parent="." unique_id=700301472]
-layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -242.0
-offset_top = -114.0
-offset_right = 242.0
-offset_bottom = -48.0
+offset_left = -243.5
+offset_top = -117.5
+offset_right = 243.5
+offset_bottom = -44.5
 grow_horizontal = 2
 grow_vertical = 2
 text = "SUPO MEIRO"
@@ -46,7 +30,6 @@ label_settings = SubResource("LabelSettings_ehdbv")
 
 [node name="Label2" type="Label" parent="." unique_id=920952362]
 modulate = Color(9.7895565, 9.7895565, 0, 1)
-layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -63,10 +46,9 @@ label_settings = SubResource("LabelSettings_abt7q")
 autowrap_trim_flags = 64
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=674827620]
-layout_mode = 0
-offset_left = 651.00006
-offset_top = 275.0
-offset_right = 1114.0
-offset_bottom = 647.0
+offset_left = 76.00006
+offset_top = -50.0
+offset_right = 539.00006
+offset_bottom = 322.0
 scale = Vector2(0.3, 0.3)
 texture = ExtResource("2_0yu3y")

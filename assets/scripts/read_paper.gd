@@ -3,7 +3,7 @@ extends Control
 var entered: bool = false
 
 func _process(delta: float) -> void:
-	if Input.is_action_just_pressed("Exit") and entered:
+	if Input.is_action_just_pressed("Skip") and entered:
 		exit()
 		entered = 0
 

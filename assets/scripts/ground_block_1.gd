@@ -5,5 +5,6 @@ func destroy():
 	$CollisionShape3D.set_deferred("disabled", true)
 	$MeshInstance3D.visible = false
 	$particle.restart()
+	$breaksound.play()
 	await $particle.finished
 	queue_free()

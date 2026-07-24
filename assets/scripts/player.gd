@@ -15,12 +15,10 @@ var invincible: bool = false
 var locked: bool = false
 var can_friction: bool = true
 
-var decrease_stamina_speed: = 0.1 # in seconds
-var increase_stamina_speed: = 0.3
-var speed = 20 #5
+var speed = 5 #5
 var speed_running = 8.0
 var fatigue = 1
-var jump_velocity = 18.0 #13
+var jump_velocity = 14.0 #13
 var friction: float = 8
 var acceleration: float = 10.0
 var jump_max_time: float = 0.3
@@ -50,11 +48,6 @@ func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity += get_gravity() * 2 * delta
 	
-	if running and is_walking:
-		decrease_stamina()
-	if not running or not is_walking:
-		increase_stamina()
-	
 	if Input.is_action_pressed("Run") and Global.stamina > 5: # add stamina:
 		running = true
 	else:
@@ -83,8 +76,6 @@ func _physics_process(delta: float) -> void:
 		if can_player_enter_pipe:
 			var area = $pipe_detecter.get_overlapping_areas()[0]
 			pipe_enter(area)
-	
-	
 	
 	if x_input != 0:
 		is_walking = true
@@ -237,21 +228,6 @@ func fatigate(duration, force = 4): # fadiga o jogador
 	fatigue = force
 	var tween = get_tree().create_tween()
 	tween.tween_property(self, "fatigue", 1, duration)
-	
-func decrease_stamina():
-	if not $timers/stamina_decreaser_time.is_stopped():
-		return
-	while running or is_walking:
-		$timers/stamina_decreaser_time.start(decrease_stamina_speed)
-		await $timers/stamina_decreaser_time.timeout
-		if running and is_walking: Global.stamina -= 1	
-func increase_stamina():
-	if not $timers/stamina_increase_time.is_stopped():
-		return
-	while running or is_walking:
-		$timers/stamina_increase_time.start(increase_stamina_speed)
-		await $timers/stamina_increase_time.timeout
-		if not running or not is_walking: Global.stamina += 1	
 
 func pipe_enter(area):
 	locked = true

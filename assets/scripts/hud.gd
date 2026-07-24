@@ -2,7 +2,6 @@ extends Control
 
 @onready var life_bar = $life/lifebar
 @onready var meiroHead = $life/meiro_head as TextureRect
-@onready var stamina_bar = $stamina/stamina_bar as ProgressBar
 var old_life = Global.life
 
 
@@ -22,7 +21,6 @@ func _process(delta: float) -> void:
 	if old_life != Global.life:
 		old_life = Global.life
 		animate_life_bar()
-	stamina_bar.value = Global.stamina
 
 
 func animate_life_bar():

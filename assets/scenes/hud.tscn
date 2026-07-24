@@ -74,9 +74,6 @@ bg_color = Color(0.6, 0, 0, 1)
 font = ExtResource("3_ngyco")
 font_size = 24
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ngyco"]
-bg_color = Color(0, 0.73971456, 1.92523e-07, 1)
-
 [sub_resource type="Animation" id="Animation_a5g2a"]
 length = 0.001
 tracks/0/type = "value"
@@ -192,23 +189,6 @@ offset_right = 171.0
 offset_bottom = 94.0
 text = "x3"
 label_settings = SubResource("LabelSettings_a5g2a")
-
-[node name="stamina" type="Control" parent="." unique_id=1949750956]
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="stamina_bar" type="ProgressBar" parent="stamina" unique_id=1419716090]
-layout_mode = 0
-offset_left = 8.0
-offset_top = 120.0
-offset_right = 172.0
-offset_bottom = 128.0
-theme_override_styles/fill = SubResource("StyleBoxFlat_ngyco")
-step = 1.0
-value = 100.0
-rounded = true
-show_percentage = false
 
 [node name="fade_hud" type="AnimationPlayer" parent="." unique_id=423071508]
 libraries/ = SubResource("AnimationLibrary_nqjy6")

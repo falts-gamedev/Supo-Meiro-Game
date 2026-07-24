@@ -12,6 +12,9 @@ var max_look_angle = 89
 var speed: float = SPEED
 var stamina_less_speed = 11
 var is_walking: bool = false
+var is_running: bool = false
+var exhausted: bool = false
+
 
 var flashlight_state = false
 var crosshair_collider: Node3D = null
@@ -31,6 +34,9 @@ var pression_down_value: float = 0
 var cam_default_origin 
 
 func _ready() -> void:
+	GameConfig.data["current_level"] = "florest"
+	SaveLoadDataManager.save_game_data(GameConfig.data)
+	
 	%"3d_hud".modulate.a = 0
 	cam_default_origin = camera.transform.origin
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -39,18 +45,10 @@ func _ready() -> void:
 	Global.player_static = true
 	await $AnimationPlayer.animation_finished
 	Global.player_static = false
+	%"3d_hud".notificate(tr("T_MOVEHELP"))
 	%"3d_hud".fade_show()
 	
 func _physics_process(delta: float) -> void:
-	# Add the gravity.
-
-	#if f_sound_detecter.is_colliding() and is_walking:
-	#	var collider = f_sound_detecter.get_collider()
-	#	if collider.is_in_group("Sound_Grass") and not $footsteps_sound.playing:
-	#		if not Input.is_action_pressed("Run"):
-	#			$footsteps_sound.play()
-
-
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 	
@@ -60,14 +58,22 @@ func _physics_process(delta: float) -> void:
 	else:
 		$head/camera/lanterna.hide()
 	
-	if Input.is_action_pressed("Run") and input_dir and Global.stamina3d > 10:
+	if Input.is_action_pressed("Run") and input_dir and Global.stamina3d > 0 and not exhausted:
 		speed = RUN_SPEED
 		Global.stamina3d -= stamina_less_speed * delta
 		Global.pression += randi_range(5,10) * delta
+		is_running = true
 	else:
 		speed = SPEED
+		is_running = false
+	if Global.stamina3d < 10 and not is_running:
+		exhausted = true
+	elif Global.stamina3d >= 10 and not is_running:
+		exhausted = false
+		
+		
 	
-	if not Input.is_action_pressed("Run") and not flashlight_state:
+	if not is_running and not flashlight_state:
 		if Global.pression < 87 and Global.pression > 75:
 			Global.pression -= pression_down_value * delta
 		elif Global.pression <= 70 and Global.pression > 0:
@@ -81,10 +87,11 @@ func _physics_process(delta: float) -> void:
 	
 	if Input.is_action_just_pressed("Collect") and crosshair_collider != null:
 		collect_item()
-	if Input.is_action_just_pressed("TurnFlashlight"):
-		if Global.has_flashlight and !flashlight_state:
+	if Input.is_action_just_pressed("TurnFlashlight") and Global.has_flashlight:
+		$flashlight_click.play(0.1)
+		if !flashlight_state:
 			flashlight_state = true
-		elif Global.has_flashlight and flashlight_state:
+		elif flashlight_state:
 			flashlight_state = false
 
 	input_dir = Input.get_vector("MoveLeft", "MoveRight", "MoveUp", "MoveDown")
@@ -146,10 +153,12 @@ func collect_item():
 	if crosshair_collider.is_in_group("PaperItem"):
 		crosshair_collider.queue_free()
 		Global.papers_collected +=1
+		$paper_collect.play()
 		if Global.papers_collected == 5:
 			%subtitle_manager.speech("SPEECH_4", 4, true)
 	elif crosshair_collider.is_in_group("Flashlight"):
 		crosshair_collider.queue_free()
+		%"3d_hud".notificate(tr("T_FLASHLIGHTHELP"))
 		Global.has_flashlight = true
 	elif crosshair_collider.is_in_group("ReadPaper"):
 		crosshair_collider.queue_free()
@@ -157,8 +166,10 @@ func collect_item():
 
 func pression_manager(delta):
 	if Global.pression >= 60.0:
-		var video_alpha =remap(Global.pression, 75.0, 100.0, 0.0, 0.6)
+		var video_alpha = remap(Global.pression, 75.0, 100.0, 0.04, 0.6)
 		%sfx.modulate = Color(1,1,1,video_alpha)
+		var glitch_sound = remap(Global.pression, 70, 80.0, -50, 10)
+		%glitch_sound.volume_db = glitch_sound
 		
 		
 	if Global.pression >= 99 and Global.player_jumpscared == false:
@@ -166,6 +177,7 @@ func pression_manager(delta):
 	
 func jumpscare():
 	#var tween_head = get_tree().create_tween()
+	Global.no_ambient_sound = true
 	Global.player_jumpscared = true
 	if not flashlight_state:
 		while flashlight_state == false:
@@ -176,11 +188,13 @@ func jumpscare():
 	
 	#tween_head.tween_property(camera, "rotation:x", 0, 0.2)
 	$AnimationPlayer.play("jumpscare")
+	$jumpscare.play(0.15)
 	await $AnimationPlayer.animation_finished
+	await get_tree().create_timer(1).timeout
 	TransitionScene.change_scene("res://assets/scenes/map_3d.tscn", "in_out", 1,4,1, false, false)
 
 func _on_jumpscare_check_frequence_timeout() -> void:
-	pression_down_value = randi_range(-20,15)
+	pression_down_value = randi_range(-20,5)
 
 	if Global.pression >= 85:
 		jumpscare_chance = randf_range(remap(Global.pression, 90.0, 100.0, 0.0, 100.0), 200.0)
@@ -191,6 +205,7 @@ func anim_speech(text: String, duration: float):
 	%subtitle_manager.speech(text, duration, true)
 
 func final_cutscene():
+	Global.no_ambient_sound = true
 	Global.player_static = true
 	var pos_tween =  get_tree().create_tween()
 	var rot_tween = get_tree().create_tween()
@@ -209,8 +224,18 @@ func anim_blink():
 
 
 func _on_footsteps() -> void:
-	if is_walking:
-		var foot_sound = $footsteps_sound.duplicate()
-		add_child(foot_sound)
-		foot_sound.auto_delete = true
-		foot_sound.play()
+	if is_walking and f_sound_detecter.is_colliding():
+		if f_sound_detecter.get_collider().is_in_group("Sound_Grass"):
+			var foot_sound = $footsteps_sound.duplicate()
+			add_child(foot_sound)
+			foot_sound.auto_delete = true
+			foot_sound.play()
+
+func jumps_sound():
+	$jumpscare.play(0.15)
+
+
+func _on_help_timeout() -> void:
+	if Global.papers_collected >= 5:
+		return
+	%subtitle_manager.speech("SPEECH_HELP", 5, true)

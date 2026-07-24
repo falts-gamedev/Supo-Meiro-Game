@@ -39,3 +39,5 @@ func header():
 
 func dead():
 	TransitionScene.change_scene("res://assets/scenes/map_3d.tscn", "in_out", 0.5, 6, 1, false, false)
+
+# The Lion King is the best animated movie of all time

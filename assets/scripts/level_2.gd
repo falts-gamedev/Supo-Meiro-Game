@@ -11,6 +11,9 @@ func _ready() -> void:
 	Global.life = 100
 	env = get_viewport().world_3d.environment
 	
+	GameConfig.data["current_level"] = "level2"
+	SaveLoadDataManager.save_game_data(GameConfig.data)
+	
 func activate_fog(dens = 1):
 	world.environment.fog_enabled = true
 	var tween = create_tween()

@@ -1,0 +1,1417 @@
+[gd_scene format=3 uid="uid://dph7d8hpum05m"]
+
+[ext_resource type="Script" uid="uid://itcj375wsol6" path="res://assets/scripts/level_1.gd" id="1_4vcd3"]
+[ext_resource type="PackedScene" uid="uid://b4n1bphlwx6k3" path="res://assets/scenes/hud.tscn" id="2_xjxah"]
+[ext_resource type="AudioStream" uid="uid://bg2ieq785jkms" path="res://assets/music/music_theme_by_sasham817.mp3" id="3_j3s8s"]
+[ext_resource type="PackedScene" uid="uid://dpc7g1qnqncmb" path="res://assets/models/cloud.tscn" id="6_7dh5v"]
+[ext_resource type="PackedScene" uid="uid://b6ny41kx661ev" path="res://assets/models/plant.tscn" id="7_jalep"]
+[ext_resource type="Script" uid="uid://2akt65jfelp5" path="res://assets/scripts/camera_player.gd" id="8_kibmf"]
+[ext_resource type="PackedScene" uid="uid://b7yl4y5ivpiq4" path="res://assets/scenes/blocks/interrogation_block.tscn" id="9_w1yb3"]
+[ext_resource type="PackedScene" uid="uid://qfr8whv00s3h" path="res://assets/scenes/blocks/ground_block2.tscn" id="10_fy1r4"]
+[ext_resource type="PackedScene" uid="uid://bhgsokais0iit" path="res://assets/scenes/blocks/ground_block1.tscn" id="11_tvuj2"]
+[ext_resource type="PackedScene" uid="uid://crd46d0mgxy80" path="res://assets/scenes/objects/pipe.tscn" id="12_vh523"]
+[ext_resource type="PackedScene" uid="uid://d1it85uw0jdsd" path="res://assets/scenes/player.tscn" id="13_16nd4"]
+[ext_resource type="PackedScene" uid="uid://ciasju2ddkg6y" path="res://assets/scenes/enemies/boomba.tscn" id="14_f656y"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_5aext"]
+sky_top_color = Color(0.3192081, 0.3212714, 1, 1)
+sky_horizon_color = Color(0, 0.7406865, 0.79881907, 1)
+sky_curve = 0.054903347
+ground_bottom_color = Color(0, 0, 0, 1)
+ground_horizon_color = Color(0, 0.7406865, 0.79881907, 1)
+ground_curve = 0.06727173
+use_debanding = false
+
+[sub_resource type="Sky" id="Sky_3w2km"]
+sky_material = SubResource("ProceduralSkyMaterial_5aext")
+radiance_size = 0
+
+[sub_resource type="Environment" id="Environment_wfsp4"]
+background_mode = 2
+sky = SubResource("Sky_3w2km")
+ambient_light_color = Color(0.3515629, 0.3515629, 0.35156286, 1)
+ambient_light_sky_contribution = 0.0
+
+[node name="level1" type="Node3D" unique_id=1632278875]
+script = ExtResource("1_4vcd3")
+
+[node name="hud" type="CanvasLayer" parent="." unique_id=219528289]
+
+[node name="hud" parent="hud" unique_id=1385188447 instance=ExtResource("2_xjxah")]
+
+[node name="sounds" type="Node3D" parent="." unique_id=277627267]
+
+[node name="music" type="AudioStreamPlayer" parent="sounds" unique_id=1133293830]
+stream = ExtResource("3_j3s8s")
+autoplay = true
+
+[node name="scene" type="Node3D" parent="." unique_id=14816171]
+
+[node name="background" type="Node3D" parent="scene" unique_id=274389983]
+
+[node name="clouds" type="Node3D" parent="scene/background" unique_id=481341027]
+
+[node name="cloud" parent="scene/background/clouds" unique_id=825342096 instance=ExtResource("6_7dh5v")]
+transform = Transform3D(2.6446552, 0, 0, 0, 2.6446552, 0, 0, 0, 2.6446552, 0, 7.3927727, -3.7650547)
+
+[node name="cloud2" parent="scene/background/clouds" unique_id=533476458 instance=ExtResource("6_7dh5v")]
+transform = Transform3D(2.6446552, 0, 0, 0, 2.6446552, 0, 0, 0, 2.6446552, 10.592138, 10.818732, -3.7650547)
+
+[node name="cloud3" parent="scene/background/clouds" unique_id=627184370 instance=ExtResource("6_7dh5v")]
+transform = Transform3D(2.6446552, 0, 0, 0, 2.6446552, 0, 0, 0, 2.6446552, 17.299047, 9.239339, -3.7650547)
+
+[node name="cloud4" parent="scene/background/clouds" unique_id=1419219184 instance=ExtResource("6_7dh5v")]
+transform = Transform3D(2.6446552, 0, 0, 0, 2.6446552, 0, 0, 0, 2.6446552, 27.598568, 12.883887, -3.7650547)
+
+[node name="cloud5" parent="scene/background/clouds" unique_id=654754629 instance=ExtResource("6_7dh5v")]
+transform = Transform3D(2.6446552, 0, 0, 0, 2.6446552, 0, 0, 0, 2.6446552, 32.99247, 7.3927727, -3.7650547)
+
+[node name="cloud6" parent="scene/background/clouds" unique_id=970307509 instance=ExtResource("6_7dh5v")]
+transform = Transform3D(2.6446552, 0, 0, 0, 2.6446552, 0, 0, 0, 2.6446552, 43.58461, 10.818732, -3.7650547)
+
+[node name="cloud7" parent="scene/background/clouds" unique_id=1023352444 instance=ExtResource("6_7dh5v")]
+transform = Transform3D(2.6446552, 0, 0, 0, 2.6446552, 0, 0, 0, 2.6446552, 50.29152, 9.239339, -3.7650547)
+
+[node name="cloud8" parent="scene/background/clouds" unique_id=1054265928 instance=ExtResource("6_7dh5v")]
+transform = Transform3D(2.6446552, 0, 0, 0, 2.6446552, 0, 0, 0, 2.6446552, 60.591038, 12.883887, -3.7650547)
+
+[node name="cloud9" parent="scene/background/clouds" unique_id=162134111 instance=ExtResource("6_7dh5v")]
+transform = Transform3D(2.6446552, 0, 0, 0, 2.6446552, 0, 0, 0, 2.6446552, 66.74446, 7.3927727, -3.7650547)
+
+[node name="cloud10" parent="scene/background/clouds" unique_id=122219634 instance=ExtResource("6_7dh5v")]
+transform = Transform3D(2.6446552, 0, 0, 0, 2.6446552, 0, 0, 0, 2.6446552, 77.33659, 10.818732, -3.7650547)
+
+[node name="cloud11" parent="scene/background/clouds" unique_id=1554936962 instance=ExtResource("6_7dh5v")]
+transform = Transform3D(2.6446552, 0, 0, 0, 2.6446552, 0, 0, 0, 2.6446552, 84.0435, 9.239339, -3.7650547)
+
+[node name="cloud12" parent="scene/background/clouds" unique_id=100747342 instance=ExtResource("6_7dh5v")]
+transform = Transform3D(2.6446552, 0, 0, 0, 2.6446552, 0, 0, 0, 2.6446552, 94.343025, 12.883887, -3.7650547)
+
+[node name="cloud13" parent="scene/background/clouds" unique_id=1944191706 instance=ExtResource("6_7dh5v")]
+transform = Transform3D(2.6446552, 0, 0, 0, 2.6446552, 0, 0, 0, 2.6446552, 103.607765, 7.3927727, -3.7650547)
+
+[node name="cloud14" parent="scene/background/clouds" unique_id=2102006004 instance=ExtResource("6_7dh5v")]
+transform = Transform3D(2.6446552, 0, 0, 0, 2.6446552, 0, 0, 0, 2.6446552, 114.1999, 10.818732, -3.7650547)
+
+[node name="cloud15" parent="scene/background/clouds" unique_id=494197184 instance=ExtResource("6_7dh5v")]
+transform = Transform3D(2.6446552, 0, 0, 0, 2.6446552, 0, 0, 0, 2.6446552, 120.90681, 9.239339, -3.7650547)
+
+[node name="cloud16" parent="scene/background/clouds" unique_id=1502450994 instance=ExtResource("6_7dh5v")]
+transform = Transform3D(2.6446552, 0, 0, 0, 2.6446552, 0, 0, 0, 2.6446552, 131.20633, 12.883887, -3.7650547)
+
+[node name="plants" type="Node3D" parent="scene/background" unique_id=927841831]
+
+[node name="plant" parent="scene/background/plants" unique_id=1326871773 instance=ExtResource("7_jalep")]
+transform = Transform3D(3.0212417, 0, 0, 0, 3.0212417, 0, 0, 0, 3.0212417, 0, 0.41661525, -2.524169)
+
+[node name="plant2" parent="scene/background/plants" unique_id=1351637070 instance=ExtResource("7_jalep")]
+transform = Transform3D(3.0212417, 0, 0, 0, 3.0212417, 0, 0, 0, 3.0212417, 18.451538, 0.41661525, -2.524169)
+
+[node name="plant6" parent="scene/background/plants" unique_id=1626194889 instance=ExtResource("7_jalep")]
+transform = Transform3D(3.0212417, 0, 0, 0, 3.0212417, 0, 0, 0, 3.0212417, 61.451538, 0.41661525, -2.524169)
+
+[node name="plant3" parent="scene/background/plants" unique_id=449162311 instance=ExtResource("7_jalep")]
+transform = Transform3D(3.0212417, 0, 0, 0, 3.0212417, 0, 0, 0, 3.0212417, 31.736984, 0.41661525, -2.524169)
+
+[node name="plant4" parent="scene/background/plants" unique_id=1377797856 instance=ExtResource("7_jalep")]
+transform = Transform3D(3.0212417, 0, 0, 0, 3.0212417, 0, 0, 0, 3.0212417, 34.73826, 0.41661525, -2.524169)
+
+[node name="plant5" parent="scene/background/plants" unique_id=1199334405 instance=ExtResource("7_jalep")]
+transform = Transform3D(3.0212417, 0, 0, 0, 3.0212417, 0, 0, 0, 3.0212417, 33.524845, 2.393277, -2.524169)
+
+[node name="plant7" parent="scene/background/plants" unique_id=873718533 instance=ExtResource("7_jalep")]
+transform = Transform3D(3.0212417, 0, 0, 0, 3.0212417, 0, 0, 0, 3.0212417, 69.98782, 0.41661525, -2.524169)
+
+[node name="plant8" parent="scene/background/plants" unique_id=1312965860 instance=ExtResource("7_jalep")]
+transform = Transform3D(3.0212417, 0, 0, 0, 3.0212417, 0, 0, 0, 3.0212417, 88.43936, 0.41661525, -2.524169)
+
+[node name="plant9" parent="scene/background/plants" unique_id=433559132 instance=ExtResource("7_jalep")]
+transform = Transform3D(3.0212417, 0, 0, 0, 3.0212417, 0, 0, 0, 3.0212417, 124.43936, 0.41661525, -2.524169)
+
+[node name="plant10" parent="scene/background/plants" unique_id=130004304 instance=ExtResource("7_jalep")]
+transform = Transform3D(3.0212417, 0, 0, 0, 3.0212417, 0, 0, 0, 3.0212417, 101.72481, 0.41661525, -2.524169)
+
+[node name="plant11" parent="scene/background/plants" unique_id=1978594685 instance=ExtResource("7_jalep")]
+transform = Transform3D(3.0212417, 0, 0, 0, 3.0212417, 0, 0, 0, 3.0212417, 104.72609, 0.41661525, -2.524169)
+
+[node name="plant12" parent="scene/background/plants" unique_id=1266052404 instance=ExtResource("7_jalep")]
+transform = Transform3D(3.0212417, 0, 0, 0, 3.0212417, 0, 0, 0, 3.0212417, 103.51267, 2.393277, -2.524169)
+
+[node name="plant13" parent="scene/background/plants" unique_id=1915790564 instance=ExtResource("7_jalep")]
+transform = Transform3D(3.0212417, 0, 0, 0, 3.0212417, 0, 0, 0, 3.0212417, 139.40056, 0.41661525, -2.524169)
+
+[node name="plant14" parent="scene/background/plants" unique_id=1674408272 instance=ExtResource("7_jalep")]
+transform = Transform3D(3.0212417, 0, 0, 0, 3.0212417, 0, 0, 0, 3.0212417, 157.8521, 0.41661525, -2.524169)
+
+[node name="plant15" parent="scene/background/plants" unique_id=1867021912 instance=ExtResource("7_jalep")]
+transform = Transform3D(3.0212417, 0, 0, 0, 3.0212417, 0, 0, 0, 3.0212417, 193.8521, 0.41661525, -2.524169)
+
+[node name="plant19" parent="scene/background/plants" unique_id=616074073 instance=ExtResource("7_jalep")]
+transform = Transform3D(3.0212417, 0, 0, 0, 3.0212417, 0, 0, 0, 3.0212417, 210.8521, 0.41661525, -2.524169)
+
+[node name="plant20" parent="scene/background/plants" unique_id=1591570466 instance=ExtResource("7_jalep")]
+transform = Transform3D(3.0212417, 0, 0, 0, 3.0212417, 0, 0, 0, 3.0212417, 216.8521, 0.41661525, -2.524169)
+
+[node name="plant21" parent="scene/background/plants" unique_id=1308726802 instance=ExtResource("7_jalep")]
+transform = Transform3D(3.0212417, 0, 0, 0, 3.0212417, 0, 0, 0, 3.0212417, 236.8521, 0.41661525, -2.524169)
+
+[node name="plant22" parent="scene/background/plants" unique_id=1935625685 instance=ExtResource("7_jalep")]
+transform = Transform3D(3.0212417, 0, 0, 0, 3.0212417, 0, 0, 0, 3.0212417, 272.8521, 0.41661525, -2.524169)
+
+[node name="plant16" parent="scene/background/plants" unique_id=722372630 instance=ExtResource("7_jalep")]
+transform = Transform3D(3.0212417, 0, 0, 0, 3.0212417, 0, 0, 0, 3.0212417, 171.13754, 0.41661525, -2.524169)
+
+[node name="plant17" parent="scene/background/plants" unique_id=774447928 instance=ExtResource("7_jalep")]
+transform = Transform3D(3.0212417, 0, 0, 0, 3.0212417, 0, 0, 0, 3.0212417, 174.13882, 0.41661525, -2.524169)
+
+[node name="plant18" parent="scene/background/plants" unique_id=733533411 instance=ExtResource("7_jalep")]
+transform = Transform3D(3.0212417, 0, 0, 0, 3.0212417, 0, 0, 0, 3.0212417, 172.92542, 2.393277, -2.524169)
+
+[node name="ground" type="Node3D" parent="scene" unique_id=1978007446]
+
+[node name="Camera3D" type="Camera3D" parent="scene" unique_id=73721849 node_paths=PackedStringArray("target")]
+transform = Transform3D(0.9659258, 0, -0.25881904, 0, 1, 0, 0.25881904, 0, 0.9659258, 11, 2.9907637, 4.705925)
+fov = 84.2
+script = ExtResource("8_kibmf")
+target = NodePath("../../entities/player")
+
+[node name="blocks" type="Node3D" parent="scene" unique_id=1261591043]
+
+[node name="interrogationBlocks" type="Node3D" parent="scene/blocks" unique_id=1059033363]
+
+[node name="interrogationBlock" parent="scene/blocks/interrogationBlocks" unique_id=300135410 instance=ExtResource("9_w1yb3")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 28, 16, 0)
+
+[node name="interrogationBlock2" parent="scene/blocks/interrogationBlocks" unique_id=1969751317 instance=ExtResource("9_w1yb3")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 26, 8, 0)
+item_path = "res://assets/scenes/items/mushroom.tscn"
+
+[node name="interrogationBlock3" parent="scene/blocks/interrogationBlocks" unique_id=1209716475 instance=ExtResource("9_w1yb3")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 18, 6, 0)
+
+[node name="interrogationBlock4" parent="scene/blocks/interrogationBlocks" unique_id=1016381572 instance=ExtResource("9_w1yb3")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 30, 8, 0)
+
+[node name="interrogationBlock5" parent="scene/blocks/interrogationBlocks" unique_id=493519909 instance=ExtResource("9_w1yb3")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 168, 8, 0)
+item_path = "res://assets/scenes/items/mushroom.tscn"
+
+[node name="interrogationBlock7" parent="scene/blocks/interrogationBlocks" unique_id=1494042092 instance=ExtResource("9_w1yb3")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 228, 8, 0)
+
+[node name="interrogationBlock8" parent="scene/blocks/interrogationBlocks" unique_id=1988792921 instance=ExtResource("9_w1yb3")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 234, 8, 0)
+
+[node name="interrogationBlock10" parent="scene/blocks/interrogationBlocks" unique_id=1479610254 instance=ExtResource("9_w1yb3")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 241, 10, 0)
+
+[node name="interrogationBlock11" parent="scene/blocks/interrogationBlocks" unique_id=664545162 instance=ExtResource("9_w1yb3")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 276, 16, 0)
+
+[node name="interrogationBlock12" parent="scene/blocks/interrogationBlocks" unique_id=495985607 instance=ExtResource("9_w1yb3")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 278, 16, 0)
+
+[node name="interrogationBlock9" parent="scene/blocks/interrogationBlocks" unique_id=1220221336 instance=ExtResource("9_w1yb3")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 234, 16, 0)
+item_path = "res://assets/scenes/items/mushroom.tscn"
+
+[node name="interrogationBlock6" parent="scene/blocks/interrogationBlocks" unique_id=2118475767 instance=ExtResource("9_w1yb3")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 200, 16, 0)
+
+[node name="groundBlocks1" type="Node3D" parent="scene/blocks" unique_id=1936041690]
+
+[node name="groundBlock3" parent="scene/blocks/groundBlocks1" unique_id=1602781375 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 44, 2, 0)
+
+[node name="groundBlock4" parent="scene/blocks/groundBlocks1" unique_id=62846948 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 42, 2, 0)
+
+[node name="groundBlock5" parent="scene/blocks/groundBlocks1" unique_id=2029463157 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 44, 4, 0)
+
+[node name="groundBlock6" parent="scene/blocks/groundBlocks1" unique_id=696400757 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 46, 4, 0)
+
+[node name="groundBlock7" parent="scene/blocks/groundBlocks1" unique_id=1177307061 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 46, 2, 0)
+
+[node name="groundBlock8" parent="scene/blocks/groundBlocks1" unique_id=727081772 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 46, 6, 0)
+
+[node name="groundBlock9" parent="scene/blocks/groundBlocks1" unique_id=1018613204 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 48, 6, 0)
+
+[node name="groundBlock10" parent="scene/blocks/groundBlocks1" unique_id=1851970441 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 48, 8, 0)
+
+[node name="groundBlock11" parent="scene/blocks/groundBlocks1" unique_id=1237899435 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 48, 4, 0)
+
+[node name="groundBlock12" parent="scene/blocks/groundBlocks1" unique_id=1987427067 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 48, 2, 0)
+
+[node name="groundBlock13" parent="scene/blocks/groundBlocks1" unique_id=148694769 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 62, 2, 1.7484555e-07)
+
+[node name="groundBlock14" parent="scene/blocks/groundBlocks1" unique_id=804203301 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 64, 2, 3.496911e-07)
+
+[node name="groundBlock15" parent="scene/blocks/groundBlocks1" unique_id=1754987657 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 62, 4, 1.7484555e-07)
+
+[node name="groundBlock16" parent="scene/blocks/groundBlocks1" unique_id=1785855713 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 60, 4, 0)
+
+[node name="groundBlock17" parent="scene/blocks/groundBlocks1" unique_id=1309324145 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 60, 2, 0)
+
+[node name="groundBlock18" parent="scene/blocks/groundBlocks1" unique_id=590981410 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 60, 6, 0)
+
+[node name="groundBlock19" parent="scene/blocks/groundBlocks1" unique_id=2020532598 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 58, 6, -1.7484555e-07)
+
+[node name="groundBlock20" parent="scene/blocks/groundBlocks1" unique_id=1634652998 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 58, 8, -1.7484555e-07)
+
+[node name="groundBlock21" parent="scene/blocks/groundBlocks1" unique_id=165661471 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 58, 4, -1.7484555e-07)
+
+[node name="groundBlock22" parent="scene/blocks/groundBlocks1" unique_id=1786413522 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 58, 2, -1.7484555e-07)
+
+[node name="groundBlocks2" type="Node3D" parent="scene/blocks" unique_id=1342211944]
+
+[node name="groundBlock" parent="scene/blocks/groundBlocks2" unique_id=1584324717 instance=ExtResource("11_tvuj2")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 24, 8, 0)
+
+[node name="groundBlock4" parent="scene/blocks/groundBlocks2" unique_id=849135942 instance=ExtResource("11_tvuj2")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 166, 8, 0)
+
+[node name="groundBlock5" parent="scene/blocks/groundBlocks2" unique_id=376638737 instance=ExtResource("11_tvuj2")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 170, 8, 0)
+
+[node name="groundBlock6" parent="scene/blocks/groundBlocks2" unique_id=2086006847 instance=ExtResource("11_tvuj2")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 172, 16, 0)
+
+[node name="groundBlock7" parent="scene/blocks/groundBlocks2" unique_id=2134270682 instance=ExtResource("11_tvuj2")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 174, 16, 0)
+
+[node name="groundBlock8" parent="scene/blocks/groundBlocks2" unique_id=568722353 instance=ExtResource("11_tvuj2")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 176, 16, 0)
+
+[node name="groundBlock9" parent="scene/blocks/groundBlocks2" unique_id=1824502996 instance=ExtResource("11_tvuj2")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 178, 16, 0)
+
+[node name="groundBlock10" parent="scene/blocks/groundBlocks2" unique_id=1622760967 instance=ExtResource("11_tvuj2")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 180, 16, 0)
+
+[node name="groundBlock11" parent="scene/blocks/groundBlocks2" unique_id=279975393 instance=ExtResource("11_tvuj2")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 182, 16, 0)
+
+[node name="groundBlock12" parent="scene/blocks/groundBlocks2" unique_id=1337550417 instance=ExtResource("11_tvuj2")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 184, 16, 0)
+
+[node name="groundBlock13" parent="scene/blocks/groundBlocks2" unique_id=329752689 instance=ExtResource("11_tvuj2")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 186, 16, 0)
+
+[node name="groundBlock14" parent="scene/blocks/groundBlocks2" unique_id=1192330499 instance=ExtResource("11_tvuj2")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 194, 16, 0)
+
+[node name="groundBlock15" parent="scene/blocks/groundBlocks2" unique_id=813290616 instance=ExtResource("11_tvuj2")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 196, 16, 0)
+
+[node name="groundBlock16" parent="scene/blocks/groundBlocks2" unique_id=489039718 instance=ExtResource("11_tvuj2")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 198, 16, 0)
+
+[node name="groundBlock17" parent="scene/blocks/groundBlocks2" unique_id=386615921 instance=ExtResource("11_tvuj2")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 200, 8, 0)
+
+[node name="groundBlock18" parent="scene/blocks/groundBlocks2" unique_id=2107339222 instance=ExtResource("11_tvuj2")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 214, 8, 0)
+
+[node name="groundBlock19" parent="scene/blocks/groundBlocks2" unique_id=741866278 instance=ExtResource("11_tvuj2")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 216, 8, 0)
+
+[node name="groundBlock20" parent="scene/blocks/groundBlocks2" unique_id=1304918744 instance=ExtResource("11_tvuj2")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 256, 8, 0)
+
+[node name="groundBlock21" parent="scene/blocks/groundBlocks2" unique_id=2047721463 instance=ExtResource("11_tvuj2")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 260, 16, 0)
+
+[node name="groundBlock22" parent="scene/blocks/groundBlocks2" unique_id=498856184 instance=ExtResource("11_tvuj2")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 262, 16, 0)
+
+[node name="groundBlock23" parent="scene/blocks/groundBlocks2" unique_id=516055582 instance=ExtResource("11_tvuj2")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 264, 16, 0)
+
+[node name="groundBlock24" parent="scene/blocks/groundBlocks2" unique_id=1038540651 instance=ExtResource("11_tvuj2")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 274, 16, 0)
+
+[node name="groundBlock25" parent="scene/blocks/groundBlocks2" unique_id=1726945349 instance=ExtResource("11_tvuj2")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 276, 10, 0)
+
+[node name="groundBlock26" parent="scene/blocks/groundBlocks2" unique_id=200141288 instance=ExtResource("11_tvuj2")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 278, 10, 0)
+
+[node name="groundBlock27" parent="scene/blocks/groundBlocks2" unique_id=232732180 instance=ExtResource("11_tvuj2")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 280, 16, 0)
+
+[node name="groundBlock2" parent="scene/blocks/groundBlocks2" unique_id=1588463774 instance=ExtResource("11_tvuj2")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 28, 8, 0)
+
+[node name="groundBlock3" parent="scene/blocks/groundBlocks2" unique_id=1024462323 instance=ExtResource("11_tvuj2")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 32, 8, 0)
+
+[node name="mainGround" type="Node3D" parent="scene/blocks" unique_id=938832266]
+
+[node name="groundBlock" parent="scene/blocks/mainGround" unique_id=1248111738 instance=ExtResource("10_fy1r4")]
+
+[node name="groundBlock2" parent="scene/blocks/mainGround" unique_id=250029930 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, -2, 0)
+
+[node name="groundBlock413" parent="scene/blocks/mainGround" unique_id=873868853 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -2, 0, 0)
+
+[node name="groundBlock414" parent="scene/blocks/mainGround" unique_id=2011210099 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -2, -2, 0)
+
+[node name="groundBlock415" parent="scene/blocks/mainGround" unique_id=1682125366 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -4, 0, 0)
+
+[node name="groundBlock416" parent="scene/blocks/mainGround" unique_id=991918409 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -4, -2, 0)
+
+[node name="groundBlock417" parent="scene/blocks/mainGround" unique_id=1581859797 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -6, 0, 0)
+
+[node name="groundBlock418" parent="scene/blocks/mainGround" unique_id=884511308 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -6, -2, 0)
+
+[node name="groundBlock421" parent="scene/blocks/mainGround" unique_id=1682458692 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -8, 0, 0)
+
+[node name="groundBlock422" parent="scene/blocks/mainGround" unique_id=376331887 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -8, -2, 0)
+
+[node name="groundBlock423" parent="scene/blocks/mainGround" unique_id=243487781 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -10, 0, 0)
+
+[node name="groundBlock424" parent="scene/blocks/mainGround" unique_id=492034345 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -10, -2, 0)
+
+[node name="groundBlock425" parent="scene/blocks/mainGround" unique_id=897901187 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -12, 0, 0)
+
+[node name="groundBlock426" parent="scene/blocks/mainGround" unique_id=1839325437 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -12, -2, 0)
+
+[node name="groundBlock427" parent="scene/blocks/mainGround" unique_id=995107782 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -14, 0, 0)
+
+[node name="groundBlock428" parent="scene/blocks/mainGround" unique_id=99531582 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -14, -2, 0)
+
+[node name="groundBlock429" parent="scene/blocks/mainGround" unique_id=548813989 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -16, 0, 0)
+
+[node name="groundBlock430" parent="scene/blocks/mainGround" unique_id=440755261 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -16, -2, 0)
+
+[node name="groundBlock431" parent="scene/blocks/mainGround" unique_id=473785840 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -18, 0, 0)
+
+[node name="groundBlock433" parent="scene/blocks/mainGround" unique_id=2027862140 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -18, 2, 0)
+
+[node name="groundBlock434" parent="scene/blocks/mainGround" unique_id=35465934 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -18, 4, 0)
+
+[node name="groundBlock435" parent="scene/blocks/mainGround" unique_id=1067407244 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -18, 6, 0)
+
+[node name="groundBlock436" parent="scene/blocks/mainGround" unique_id=277342057 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -18, 8, 0)
+
+[node name="groundBlock437" parent="scene/blocks/mainGround" unique_id=1007821618 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -18, 10, 0)
+
+[node name="groundBlock438" parent="scene/blocks/mainGround" unique_id=2074436023 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -18, 12, 0)
+
+[node name="groundBlock439" parent="scene/blocks/mainGround" unique_id=728508513 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -18, 14, 0)
+
+[node name="groundBlock440" parent="scene/blocks/mainGround" unique_id=551683980 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -18, 16, 0)
+
+[node name="groundBlock432" parent="scene/blocks/mainGround" unique_id=1091584837 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -18, -2, 0)
+
+[node name="groundBlock419" parent="scene/blocks/mainGround" unique_id=1712085791 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -6, 0, 0)
+
+[node name="groundBlock420" parent="scene/blocks/mainGround" unique_id=1040962477 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -6, -2, 0)
+
+[node name="groundBlock411" parent="scene/blocks/mainGround" unique_id=1159712168 instance=ExtResource("10_fy1r4")]
+
+[node name="groundBlock412" parent="scene/blocks/mainGround" unique_id=295247732 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, -2, 0)
+
+[node name="groundBlock3" parent="scene/blocks/mainGround" unique_id=649266443 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 2, 0, 0)
+
+[node name="groundBlock4" parent="scene/blocks/mainGround" unique_id=1674786969 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 2, -2, 0)
+
+[node name="groundBlock5" parent="scene/blocks/mainGround" unique_id=1900904836 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 4, 0, 0)
+
+[node name="groundBlock6" parent="scene/blocks/mainGround" unique_id=786138008 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 4, -2, 0)
+
+[node name="groundBlock7" parent="scene/blocks/mainGround" unique_id=534170724 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 6, 0, 0)
+
+[node name="groundBlock8" parent="scene/blocks/mainGround" unique_id=650850353 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 6, -2, 0)
+
+[node name="groundBlock9" parent="scene/blocks/mainGround" unique_id=789038159 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 8, 0, 0)
+
+[node name="groundBlock10" parent="scene/blocks/mainGround" unique_id=33510448 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 8, -2, 0)
+
+[node name="groundBlock11" parent="scene/blocks/mainGround" unique_id=1892835373 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 10, 0, 0)
+
+[node name="groundBlock12" parent="scene/blocks/mainGround" unique_id=942918580 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 10, -2, 0)
+
+[node name="groundBlock13" parent="scene/blocks/mainGround" unique_id=497330718 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 12, 0, 0)
+
+[node name="groundBlock14" parent="scene/blocks/mainGround" unique_id=1346511078 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 12, -2, 0)
+
+[node name="groundBlock15" parent="scene/blocks/mainGround" unique_id=2129183496 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 14, 0, 0)
+
+[node name="groundBlock16" parent="scene/blocks/mainGround" unique_id=748006325 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 14, -2, 0)
+
+[node name="groundBlock17" parent="scene/blocks/mainGround" unique_id=1647343523 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 16, 0, 0)
+
+[node name="groundBlock18" parent="scene/blocks/mainGround" unique_id=1949395257 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 16, -2, 0)
+
+[node name="groundBlock19" parent="scene/blocks/mainGround" unique_id=2105533652 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 18, 0, 0)
+
+[node name="groundBlock20" parent="scene/blocks/mainGround" unique_id=1701354419 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 18, -2, 0)
+
+[node name="groundBlock21" parent="scene/blocks/mainGround" unique_id=136705012 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 20, 0, 0)
+
+[node name="groundBlock22" parent="scene/blocks/mainGround" unique_id=1449434980 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 20, -2, 0)
+
+[node name="groundBlock23" parent="scene/blocks/mainGround" unique_id=839984017 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 22, 0, 0)
+
+[node name="groundBlock24" parent="scene/blocks/mainGround" unique_id=191211178 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 22, -2, 0)
+
+[node name="groundBlock25" parent="scene/blocks/mainGround" unique_id=697222084 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 24, 0, 0)
+
+[node name="groundBlock26" parent="scene/blocks/mainGround" unique_id=896884520 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 24, -2, 0)
+
+[node name="groundBlock27" parent="scene/blocks/mainGround" unique_id=771564988 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 26, 0, 0)
+
+[node name="groundBlock28" parent="scene/blocks/mainGround" unique_id=1008283797 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 26, -2, 0)
+
+[node name="groundBlock29" parent="scene/blocks/mainGround" unique_id=1028837369 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 28, 0, 0)
+
+[node name="groundBlock30" parent="scene/blocks/mainGround" unique_id=1986392841 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 28, -2, 0)
+
+[node name="groundBlock31" parent="scene/blocks/mainGround" unique_id=1331342817 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 30, 0, 0)
+
+[node name="groundBlock32" parent="scene/blocks/mainGround" unique_id=726696972 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 30, -2, 0)
+
+[node name="groundBlock33" parent="scene/blocks/mainGround" unique_id=643753293 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 32, 0, 0)
+
+[node name="groundBlock34" parent="scene/blocks/mainGround" unique_id=834022195 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 32, -2, 0)
+
+[node name="groundBlock35" parent="scene/blocks/mainGround" unique_id=129876779 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 34, 0, 0)
+
+[node name="groundBlock36" parent="scene/blocks/mainGround" unique_id=1746528824 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 34, -2, 0)
+
+[node name="groundBlock37" parent="scene/blocks/mainGround" unique_id=1333507370 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 36, 0, 0)
+
+[node name="groundBlock38" parent="scene/blocks/mainGround" unique_id=1183194379 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 36, -2, 0)
+
+[node name="groundBlock39" parent="scene/blocks/mainGround" unique_id=1441455014 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 38, 0, 0)
+
+[node name="groundBlock40" parent="scene/blocks/mainGround" unique_id=1787409759 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 38, -2, 0)
+
+[node name="groundBlock41" parent="scene/blocks/mainGround" unique_id=844067770 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 40, 0, 0)
+
+[node name="groundBlock42" parent="scene/blocks/mainGround" unique_id=485532707 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 40, -2, 0)
+
+[node name="groundBlock43" parent="scene/blocks/mainGround" unique_id=483090458 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 42, 0, 0)
+
+[node name="groundBlock44" parent="scene/blocks/mainGround" unique_id=1068060828 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 42, -2, 0)
+
+[node name="groundBlock45" parent="scene/blocks/mainGround" unique_id=1378678102 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 44, 0, 0)
+
+[node name="groundBlock46" parent="scene/blocks/mainGround" unique_id=1711916024 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 44, -2, 0)
+
+[node name="groundBlock47" parent="scene/blocks/mainGround" unique_id=496431178 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 46, 0, 0)
+
+[node name="groundBlock48" parent="scene/blocks/mainGround" unique_id=691483135 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 46, -2, 0)
+
+[node name="groundBlock49" parent="scene/blocks/mainGround" unique_id=1885379076 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 48, 0, 0)
+
+[node name="groundBlock50" parent="scene/blocks/mainGround" unique_id=6892397 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 48, -2, 0)
+
+[node name="groundBlock59" parent="scene/blocks/mainGround" unique_id=242851348 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 58, 0, 0)
+
+[node name="groundBlock60" parent="scene/blocks/mainGround" unique_id=1585240312 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 58, -2, 0)
+
+[node name="groundBlock61" parent="scene/blocks/mainGround" unique_id=61127964 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 60, 0, 0)
+
+[node name="groundBlock62" parent="scene/blocks/mainGround" unique_id=1721885473 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 60, -2, 0)
+
+[node name="groundBlock63" parent="scene/blocks/mainGround" unique_id=1189215966 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 62, 0, 0)
+
+[node name="groundBlock64" parent="scene/blocks/mainGround" unique_id=33749809 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 62, -2, 0)
+
+[node name="groundBlock65" parent="scene/blocks/mainGround" unique_id=1128563617 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 64, 0, 0)
+
+[node name="groundBlock66" parent="scene/blocks/mainGround" unique_id=1863532037 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 64, -2, 0)
+
+[node name="groundBlock67" parent="scene/blocks/mainGround" unique_id=1311580906 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 66, 0, 0)
+
+[node name="groundBlock68" parent="scene/blocks/mainGround" unique_id=234443270 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 66, -2, 0)
+
+[node name="groundBlock69" parent="scene/blocks/mainGround" unique_id=1953636493 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 68, 0, 0)
+
+[node name="groundBlock70" parent="scene/blocks/mainGround" unique_id=777918375 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 68, -2, 0)
+
+[node name="groundBlock71" parent="scene/blocks/mainGround" unique_id=834751456 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 70, 0, 0)
+
+[node name="groundBlock72" parent="scene/blocks/mainGround" unique_id=814390046 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 70, -2, 0)
+
+[node name="groundBlock73" parent="scene/blocks/mainGround" unique_id=1605888319 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 72, 0, 0)
+
+[node name="groundBlock74" parent="scene/blocks/mainGround" unique_id=58899540 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 72, -2, 0)
+
+[node name="groundBlock75" parent="scene/blocks/mainGround" unique_id=1856978261 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 74, 0, 0)
+
+[node name="groundBlock76" parent="scene/blocks/mainGround" unique_id=487649515 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 74, -2, 0)
+
+[node name="groundBlock77" parent="scene/blocks/mainGround" unique_id=2018139400 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 76, 0, 0)
+
+[node name="groundBlock78" parent="scene/blocks/mainGround" unique_id=210768817 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 76, -2, 0)
+
+[node name="groundBlock79" parent="scene/blocks/mainGround" unique_id=658297915 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 78, 0, 0)
+
+[node name="groundBlock80" parent="scene/blocks/mainGround" unique_id=1035276240 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 78, -2, 0)
+
+[node name="groundBlock81" parent="scene/blocks/mainGround" unique_id=908673824 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 80, 0, 0)
+
+[node name="groundBlock82" parent="scene/blocks/mainGround" unique_id=1386142754 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 80, -2, 0)
+
+[node name="groundBlock83" parent="scene/blocks/mainGround" unique_id=450827251 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 82, 0, 0)
+
+[node name="groundBlock84" parent="scene/blocks/mainGround" unique_id=604481571 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 82, -2, 0)
+
+[node name="groundBlock85" parent="scene/blocks/mainGround" unique_id=618989963 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 84, 0, 0)
+
+[node name="groundBlock86" parent="scene/blocks/mainGround" unique_id=881662357 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 84, -2, 0)
+
+[node name="groundBlock87" parent="scene/blocks/mainGround" unique_id=2040445336 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 86, 0, 0)
+
+[node name="groundBlock88" parent="scene/blocks/mainGround" unique_id=1524511166 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 86, -2, 0)
+
+[node name="groundBlock89" parent="scene/blocks/mainGround" unique_id=557813865 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 88, 0, 0)
+
+[node name="groundBlock90" parent="scene/blocks/mainGround" unique_id=902375273 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 88, -2, 0)
+
+[node name="groundBlock91" parent="scene/blocks/mainGround" unique_id=1275388929 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 90, 0, 0)
+
+[node name="groundBlock92" parent="scene/blocks/mainGround" unique_id=1201225483 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 90, -2, 0)
+
+[node name="groundBlock93" parent="scene/blocks/mainGround" unique_id=1937195740 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 92, 0, 0)
+
+[node name="groundBlock94" parent="scene/blocks/mainGround" unique_id=1460666127 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 92, -2, 0)
+
+[node name="groundBlock95" parent="scene/blocks/mainGround" unique_id=1264558127 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 94, 0, 0)
+
+[node name="groundBlock96" parent="scene/blocks/mainGround" unique_id=1528970976 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 94, -2, 0)
+
+[node name="groundBlock97" parent="scene/blocks/mainGround" unique_id=172015942 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 96, 0, 0)
+
+[node name="groundBlock98" parent="scene/blocks/mainGround" unique_id=884178708 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 96, -2, 0)
+
+[node name="groundBlock99" parent="scene/blocks/mainGround" unique_id=1437830497 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 98, 0, 0)
+
+[node name="groundBlock100" parent="scene/blocks/mainGround" unique_id=1565869498 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 98, -2, 0)
+
+[node name="groundBlock101" parent="scene/blocks/mainGround" unique_id=1295844631 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 100, 0, 0)
+
+[node name="groundBlock102" parent="scene/blocks/mainGround" unique_id=1432643 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 100, -2, 0)
+
+[node name="groundBlock103" parent="scene/blocks/mainGround" unique_id=2143172993 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 102, 0, 0)
+
+[node name="groundBlock104" parent="scene/blocks/mainGround" unique_id=1491502112 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 102, -2, 0)
+
+[node name="groundBlock105" parent="scene/blocks/mainGround" unique_id=697084275 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 104, 0, 0)
+
+[node name="groundBlock106" parent="scene/blocks/mainGround" unique_id=1351129867 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 104, -2, 0)
+
+[node name="groundBlock107" parent="scene/blocks/mainGround" unique_id=334218317 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 106, 0, 0)
+
+[node name="groundBlock108" parent="scene/blocks/mainGround" unique_id=1550498174 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 106, -2, 0)
+
+[node name="groundBlock109" parent="scene/blocks/mainGround" unique_id=2144288449 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 108, 0, 0)
+
+[node name="groundBlock110" parent="scene/blocks/mainGround" unique_id=783759932 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 108, -2, 0)
+
+[node name="groundBlock111" parent="scene/blocks/mainGround" unique_id=693901758 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 110, 0, 0)
+
+[node name="groundBlock112" parent="scene/blocks/mainGround" unique_id=521784920 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 110, -2, 0)
+
+[node name="groundBlock113" parent="scene/blocks/mainGround" unique_id=1850469106 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 112, 0, 0)
+
+[node name="groundBlock114" parent="scene/blocks/mainGround" unique_id=228863628 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 112, -2, 0)
+
+[node name="groundBlock115" parent="scene/blocks/mainGround" unique_id=915573265 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 114, 0, 0)
+
+[node name="groundBlock116" parent="scene/blocks/mainGround" unique_id=426375872 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 114, -2, 0)
+
+[node name="groundBlock117" parent="scene/blocks/mainGround" unique_id=387923202 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 116, 0, 0)
+
+[node name="groundBlock118" parent="scene/blocks/mainGround" unique_id=1437618240 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 116, -2, 0)
+
+[node name="groundBlock119" parent="scene/blocks/mainGround" unique_id=1801046228 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 118, 0, 0)
+
+[node name="groundBlock120" parent="scene/blocks/mainGround" unique_id=936835925 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 118, -2, 0)
+
+[node name="groundBlock121" parent="scene/blocks/mainGround" unique_id=1691077771 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 120, 0, 0)
+
+[node name="groundBlock122" parent="scene/blocks/mainGround" unique_id=863398114 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 120, -2, 0)
+
+[node name="groundBlock123" parent="scene/blocks/mainGround" unique_id=1883745037 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 122, 0, 0)
+
+[node name="groundBlock124" parent="scene/blocks/mainGround" unique_id=452977542 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 122, -2, 0)
+
+[node name="groundBlock125" parent="scene/blocks/mainGround" unique_id=1121410535 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 124, 0, 0)
+
+[node name="groundBlock126" parent="scene/blocks/mainGround" unique_id=1832085437 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 124, -2, 0)
+
+[node name="groundBlock127" parent="scene/blocks/mainGround" unique_id=1107469763 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 126, 0, 0)
+
+[node name="groundBlock128" parent="scene/blocks/mainGround" unique_id=1563297868 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 126, -2, 0)
+
+[node name="groundBlock129" parent="scene/blocks/mainGround" unique_id=1637476814 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 128, 0, 0)
+
+[node name="groundBlock130" parent="scene/blocks/mainGround" unique_id=1006301895 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 128, -2, 0)
+
+[node name="groundBlock131" parent="scene/blocks/mainGround" unique_id=570784124 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 130, 0, 0)
+
+[node name="groundBlock132" parent="scene/blocks/mainGround" unique_id=839648916 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 130, -2, 0)
+
+[node name="groundBlock133" parent="scene/blocks/mainGround" unique_id=1405342577 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 132, 0, 0)
+
+[node name="groundBlock134" parent="scene/blocks/mainGround" unique_id=1852548032 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 132, -2, 0)
+
+[node name="groundBlock135" parent="scene/blocks/mainGround" unique_id=239314884 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 134, 0, 0)
+
+[node name="groundBlock136" parent="scene/blocks/mainGround" unique_id=816638689 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 134, -2, 0)
+
+[node name="groundBlock137" parent="scene/blocks/mainGround" unique_id=1057682630 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 136, 0, 0)
+
+[node name="groundBlock138" parent="scene/blocks/mainGround" unique_id=1548612117 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 136, -2, 0)
+
+[node name="groundBlock139" parent="scene/blocks/mainGround" unique_id=1017481538 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 138, 0, 0)
+
+[node name="groundBlock140" parent="scene/blocks/mainGround" unique_id=672128805 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 138, -2, 0)
+
+[node name="groundBlock141" parent="scene/blocks/mainGround" unique_id=490122383 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 140, 0, 0)
+
+[node name="groundBlock142" parent="scene/blocks/mainGround" unique_id=1008264152 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 140, -2, 0)
+
+[node name="groundBlock149" parent="scene/blocks/mainGround" unique_id=1045944518 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 148, 0, 0)
+
+[node name="groundBlock150" parent="scene/blocks/mainGround" unique_id=2104822794 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 148, -2, 0)
+
+[node name="groundBlock151" parent="scene/blocks/mainGround" unique_id=54307625 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 150, 0, 0)
+
+[node name="groundBlock152" parent="scene/blocks/mainGround" unique_id=880746760 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 150, -2, 0)
+
+[node name="groundBlock153" parent="scene/blocks/mainGround" unique_id=921158170 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 152, 0, 0)
+
+[node name="groundBlock154" parent="scene/blocks/mainGround" unique_id=278646602 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 152, -2, 0)
+
+[node name="groundBlock155" parent="scene/blocks/mainGround" unique_id=1589013301 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 154, 0, 0)
+
+[node name="groundBlock156" parent="scene/blocks/mainGround" unique_id=203457871 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 154, -2, 0)
+
+[node name="groundBlock157" parent="scene/blocks/mainGround" unique_id=1788491519 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 156, 0, 0)
+
+[node name="groundBlock158" parent="scene/blocks/mainGround" unique_id=894253963 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 156, -2, 0)
+
+[node name="groundBlock159" parent="scene/blocks/mainGround" unique_id=323180983 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 158, 0, 0)
+
+[node name="groundBlock160" parent="scene/blocks/mainGround" unique_id=1478581991 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 158, -2, 0)
+
+[node name="groundBlock161" parent="scene/blocks/mainGround" unique_id=1238421387 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 160, 0, 0)
+
+[node name="groundBlock162" parent="scene/blocks/mainGround" unique_id=1914896617 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 160, -2, 0)
+
+[node name="groundBlock163" parent="scene/blocks/mainGround" unique_id=673448505 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 162, 0, 0)
+
+[node name="groundBlock164" parent="scene/blocks/mainGround" unique_id=1062649089 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 162, -2, 0)
+
+[node name="groundBlock165" parent="scene/blocks/mainGround" unique_id=852900951 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 164, 0, 0)
+
+[node name="groundBlock166" parent="scene/blocks/mainGround" unique_id=1919981008 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 164, -2, 0)
+
+[node name="groundBlock167" parent="scene/blocks/mainGround" unique_id=903138810 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 166, 0, 0)
+
+[node name="groundBlock168" parent="scene/blocks/mainGround" unique_id=888638372 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 166, -2, 0)
+
+[node name="groundBlock169" parent="scene/blocks/mainGround" unique_id=672868008 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 168, 0, 0)
+
+[node name="groundBlock170" parent="scene/blocks/mainGround" unique_id=2108694493 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 168, -2, 0)
+
+[node name="groundBlock171" parent="scene/blocks/mainGround" unique_id=368486941 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 170, 0, 0)
+
+[node name="groundBlock172" parent="scene/blocks/mainGround" unique_id=1602572254 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 170, -2, 0)
+
+[node name="groundBlock173" parent="scene/blocks/mainGround" unique_id=1512997383 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 172, 0, 0)
+
+[node name="groundBlock174" parent="scene/blocks/mainGround" unique_id=315568660 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 172, -2, 0)
+
+[node name="groundBlock175" parent="scene/blocks/mainGround" unique_id=1779805517 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 174, 0, 0)
+
+[node name="groundBlock176" parent="scene/blocks/mainGround" unique_id=1533442580 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 174, -2, 0)
+
+[node name="groundBlock177" parent="scene/blocks/mainGround" unique_id=163765104 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 176, 0, 0)
+
+[node name="groundBlock178" parent="scene/blocks/mainGround" unique_id=813022346 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 176, -2, 0)
+
+[node name="groundBlock179" parent="scene/blocks/mainGround" unique_id=111494891 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 178, 0, 0)
+
+[node name="groundBlock180" parent="scene/blocks/mainGround" unique_id=1089085239 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 178, -2, 0)
+
+[node name="groundBlock181" parent="scene/blocks/mainGround" unique_id=1761909424 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 180, 0, 0)
+
+[node name="groundBlock182" parent="scene/blocks/mainGround" unique_id=158072468 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 180, -2, 0)
+
+[node name="groundBlock183" parent="scene/blocks/mainGround" unique_id=308893212 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 182, 0, 0)
+
+[node name="groundBlock184" parent="scene/blocks/mainGround" unique_id=1442521937 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 182, -2, 0)
+
+[node name="groundBlock185" parent="scene/blocks/mainGround" unique_id=1475643422 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 184, 0, 0)
+
+[node name="groundBlock186" parent="scene/blocks/mainGround" unique_id=94247075 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 184, -2, 0)
+
+[node name="groundBlock193" parent="scene/blocks/mainGround" unique_id=770926392 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 192, 0, 0)
+
+[node name="groundBlock194" parent="scene/blocks/mainGround" unique_id=49836800 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 192, -2, 0)
+
+[node name="groundBlock195" parent="scene/blocks/mainGround" unique_id=693947548 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 194, 0, 0)
+
+[node name="groundBlock196" parent="scene/blocks/mainGround" unique_id=2105893529 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 194, -2, 0)
+
+[node name="groundBlock197" parent="scene/blocks/mainGround" unique_id=1445496232 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 196, 0, 0)
+
+[node name="groundBlock198" parent="scene/blocks/mainGround" unique_id=781330155 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 196, -2, 0)
+
+[node name="groundBlock199" parent="scene/blocks/mainGround" unique_id=60301929 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 198, 0, 0)
+
+[node name="groundBlock200" parent="scene/blocks/mainGround" unique_id=363667847 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 198, -2, 0)
+
+[node name="groundBlock201" parent="scene/blocks/mainGround" unique_id=972846367 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 200, 0, 0)
+
+[node name="groundBlock202" parent="scene/blocks/mainGround" unique_id=458006474 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 200, -2, 0)
+
+[node name="groundBlock203" parent="scene/blocks/mainGround" unique_id=1017082738 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 202, 0, 0)
+
+[node name="groundBlock204" parent="scene/blocks/mainGround" unique_id=2130008930 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 202, -2, 0)
+
+[node name="groundBlock205" parent="scene/blocks/mainGround" unique_id=614659150 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 204, 0, 0)
+
+[node name="groundBlock206" parent="scene/blocks/mainGround" unique_id=1119170799 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 204, -2, 0)
+
+[node name="groundBlock207" parent="scene/blocks/mainGround" unique_id=1254811857 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 206, 0, 0)
+
+[node name="groundBlock208" parent="scene/blocks/mainGround" unique_id=386771817 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 206, -2, 0)
+
+[node name="groundBlock209" parent="scene/blocks/mainGround" unique_id=228459598 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 208, 0, 0)
+
+[node name="groundBlock210" parent="scene/blocks/mainGround" unique_id=373031655 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 208, -2, 0)
+
+[node name="groundBlock211" parent="scene/blocks/mainGround" unique_id=372827059 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 210, 0, 0)
+
+[node name="groundBlock212" parent="scene/blocks/mainGround" unique_id=649781959 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 210, -2, 0)
+
+[node name="groundBlock213" parent="scene/blocks/mainGround" unique_id=1739310248 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 212, 0, 0)
+
+[node name="groundBlock214" parent="scene/blocks/mainGround" unique_id=1684053482 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 212, -2, 0)
+
+[node name="groundBlock215" parent="scene/blocks/mainGround" unique_id=201963213 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 214, 0, 0)
+
+[node name="groundBlock216" parent="scene/blocks/mainGround" unique_id=265144610 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 214, -2, 0)
+
+[node name="groundBlock217" parent="scene/blocks/mainGround" unique_id=1587465686 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 216, 0, 0)
+
+[node name="groundBlock218" parent="scene/blocks/mainGround" unique_id=824527527 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 216, -2, 0)
+
+[node name="groundBlock219" parent="scene/blocks/mainGround" unique_id=901143898 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 218, 0, 0)
+
+[node name="groundBlock220" parent="scene/blocks/mainGround" unique_id=1306252856 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 218, -2, 0)
+
+[node name="groundBlock221" parent="scene/blocks/mainGround" unique_id=165821007 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 220, 0, 0)
+
+[node name="groundBlock222" parent="scene/blocks/mainGround" unique_id=732066611 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 220, -2, 0)
+
+[node name="groundBlock223" parent="scene/blocks/mainGround" unique_id=832912652 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 222, 0, 0)
+
+[node name="groundBlock224" parent="scene/blocks/mainGround" unique_id=818583358 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 222, -2, 0)
+
+[node name="groundBlock225" parent="scene/blocks/mainGround" unique_id=188727864 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 224, 0, 0)
+
+[node name="groundBlock226" parent="scene/blocks/mainGround" unique_id=467179517 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 224, -2, 0)
+
+[node name="groundBlock227" parent="scene/blocks/mainGround" unique_id=245173758 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 226, 0, 0)
+
+[node name="groundBlock228" parent="scene/blocks/mainGround" unique_id=1027065274 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 226, -2, 0)
+
+[node name="groundBlock229" parent="scene/blocks/mainGround" unique_id=1761979164 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 228, 0, 0)
+
+[node name="groundBlock230" parent="scene/blocks/mainGround" unique_id=992340938 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 228, -2, 0)
+
+[node name="groundBlock231" parent="scene/blocks/mainGround" unique_id=1026657750 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 230, 0, 0)
+
+[node name="groundBlock232" parent="scene/blocks/mainGround" unique_id=1820107489 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 230, -2, 0)
+
+[node name="groundBlock233" parent="scene/blocks/mainGround" unique_id=2898739 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 232, 0, 0)
+
+[node name="groundBlock234" parent="scene/blocks/mainGround" unique_id=465931556 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 232, -2, 0)
+
+[node name="groundBlock235" parent="scene/blocks/mainGround" unique_id=1179553039 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 234, 0, 0)
+
+[node name="groundBlock236" parent="scene/blocks/mainGround" unique_id=907775430 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 234, -2, 0)
+
+[node name="groundBlock237" parent="scene/blocks/mainGround" unique_id=715182163 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 236, 0, 0)
+
+[node name="groundBlock238" parent="scene/blocks/mainGround" unique_id=1866149471 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 236, -2, 0)
+
+[node name="groundBlock239" parent="scene/blocks/mainGround" unique_id=464131067 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 238, 0, 0)
+
+[node name="groundBlock240" parent="scene/blocks/mainGround" unique_id=1035836174 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 238, -2, 0)
+
+[node name="groundBlock241" parent="scene/blocks/mainGround" unique_id=1760587040 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 240, 0, 0)
+
+[node name="groundBlock242" parent="scene/blocks/mainGround" unique_id=2051568893 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 240, -2, 0)
+
+[node name="groundBlock243" parent="scene/blocks/mainGround" unique_id=580703080 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 242, 0, 0)
+
+[node name="groundBlock244" parent="scene/blocks/mainGround" unique_id=544764112 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 242, -2, 0)
+
+[node name="groundBlock245" parent="scene/blocks/mainGround" unique_id=821709811 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 244, 0, 0)
+
+[node name="groundBlock246" parent="scene/blocks/mainGround" unique_id=1696618296 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 244, -2, 0)
+
+[node name="groundBlock247" parent="scene/blocks/mainGround" unique_id=217966275 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 246, 0, 0)
+
+[node name="groundBlock248" parent="scene/blocks/mainGround" unique_id=1789213653 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 246, -2, 0)
+
+[node name="groundBlock249" parent="scene/blocks/mainGround" unique_id=106381785 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 248, 2, 0)
+
+[node name="groundBlock250" parent="scene/blocks/mainGround" unique_id=1535056033 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 248, -2, 0)
+
+[node name="groundBlock251" parent="scene/blocks/mainGround" unique_id=1424937899 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 250, 0, 0)
+
+[node name="groundBlock252" parent="scene/blocks/mainGround" unique_id=947997237 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 250, -2, 0)
+
+[node name="groundBlock253" parent="scene/blocks/mainGround" unique_id=857817976 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 252, 0, 0)
+
+[node name="groundBlock254" parent="scene/blocks/mainGround" unique_id=1565125842 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 252, -2, 0)
+
+[node name="groundBlock255" parent="scene/blocks/mainGround" unique_id=484602802 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 254, 0, 0)
+
+[node name="groundBlock256" parent="scene/blocks/mainGround" unique_id=620143926 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 254, -2, 0)
+
+[node name="groundBlock257" parent="scene/blocks/mainGround" unique_id=225891533 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 256, 0, 0)
+
+[node name="groundBlock258" parent="scene/blocks/mainGround" unique_id=410280731 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 256, -2, 0)
+
+[node name="groundBlock259" parent="scene/blocks/mainGround" unique_id=1138447221 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 258, 0, 0)
+
+[node name="groundBlock260" parent="scene/blocks/mainGround" unique_id=1471817645 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 258, -2, 0)
+
+[node name="groundBlock261" parent="scene/blocks/mainGround" unique_id=845064766 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 260, 0, 0)
+
+[node name="groundBlock262" parent="scene/blocks/mainGround" unique_id=937316747 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 260, -2, 0)
+
+[node name="groundBlock263" parent="scene/blocks/mainGround" unique_id=2101918390 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 262, 0, 0)
+
+[node name="groundBlock264" parent="scene/blocks/mainGround" unique_id=610313130 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 262, -2, 0)
+
+[node name="groundBlock265" parent="scene/blocks/mainGround" unique_id=507138587 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 264, 0, 0)
+
+[node name="groundBlock266" parent="scene/blocks/mainGround" unique_id=2074614662 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 264, -2, 0)
+
+[node name="groundBlock267" parent="scene/blocks/mainGround" unique_id=1900992574 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 266, 0, 0)
+
+[node name="groundBlock268" parent="scene/blocks/mainGround" unique_id=123476017 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 266, -2, 0)
+
+[node name="groundBlock269" parent="scene/blocks/mainGround" unique_id=367026618 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 268, 0, 0)
+
+[node name="groundBlock270" parent="scene/blocks/mainGround" unique_id=1836365538 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 268, -2, 0)
+
+[node name="groundBlock271" parent="scene/blocks/mainGround" unique_id=975671240 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 270, 0, 0)
+
+[node name="groundBlock272" parent="scene/blocks/mainGround" unique_id=1977953476 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 270, -2, 0)
+
+[node name="groundBlock273" parent="scene/blocks/mainGround" unique_id=1077616405 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 272, 0, 0)
+
+[node name="groundBlock274" parent="scene/blocks/mainGround" unique_id=212982534 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 272, -2, 0)
+
+[node name="groundBlock275" parent="scene/blocks/mainGround" unique_id=1544540950 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 274, 0, 0)
+
+[node name="groundBlock276" parent="scene/blocks/mainGround" unique_id=223960684 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 274, -2, 0)
+
+[node name="groundBlock277" parent="scene/blocks/mainGround" unique_id=1625787250 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 276, 0, 0)
+
+[node name="groundBlock278" parent="scene/blocks/mainGround" unique_id=1804500588 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 276, -2, 0)
+
+[node name="groundBlock279" parent="scene/blocks/mainGround" unique_id=114180343 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 278, 0, 0)
+
+[node name="groundBlock280" parent="scene/blocks/mainGround" unique_id=9193481 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 278, -2, 0)
+
+[node name="groundBlock281" parent="scene/blocks/mainGround" unique_id=1212977040 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 280, 0, 0)
+
+[node name="groundBlock282" parent="scene/blocks/mainGround" unique_id=1142874846 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 280, -2, 0)
+
+[node name="groundBlock283" parent="scene/blocks/mainGround" unique_id=246785139 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 282, 0, 0)
+
+[node name="groundBlock284" parent="scene/blocks/mainGround" unique_id=1277376335 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 282, -2, 0)
+
+[node name="groundBlock285" parent="scene/blocks/mainGround" unique_id=595406254 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 284, 0, 0)
+
+[node name="groundBlock286" parent="scene/blocks/mainGround" unique_id=1007339311 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 284, -2, 0)
+
+[node name="groundBlock287" parent="scene/blocks/mainGround" unique_id=1106621427 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 286, 0, 0)
+
+[node name="groundBlock288" parent="scene/blocks/mainGround" unique_id=1513787356 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 286, -2, 0)
+
+[node name="groundBlock289" parent="scene/blocks/mainGround" unique_id=1818390722 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 288, 0, 0)
+
+[node name="groundBlock290" parent="scene/blocks/mainGround" unique_id=1010556342 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 288, -2, 0)
+
+[node name="groundBlock291" parent="scene/blocks/mainGround" unique_id=1135313642 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 290, 0, 0)
+
+[node name="groundBlock292" parent="scene/blocks/mainGround" unique_id=286122574 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 290, -2, 0)
+
+[node name="groundBlock293" parent="scene/blocks/mainGround" unique_id=1378522106 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 292, 0, 0)
+
+[node name="groundBlock294" parent="scene/blocks/mainGround" unique_id=1878986047 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 292, -2, 0)
+
+[node name="groundBlock295" parent="scene/blocks/mainGround" unique_id=2067799131 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 294, 0, 0)
+
+[node name="groundBlock296" parent="scene/blocks/mainGround" unique_id=1352376868 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 294, -2, 0)
+
+[node name="groundBlock297" parent="scene/blocks/mainGround" unique_id=837000585 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 296, 0, 0)
+
+[node name="groundBlock298" parent="scene/blocks/mainGround" unique_id=544500844 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 296, -2, 0)
+
+[node name="groundBlock299" parent="scene/blocks/mainGround" unique_id=1193711478 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 298, 0, 0)
+
+[node name="groundBlock300" parent="scene/blocks/mainGround" unique_id=346094193 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 298, -2, 0)
+
+[node name="groundBlock301" parent="scene/blocks/mainGround" unique_id=1663829006 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 300, 0, 0)
+
+[node name="groundBlock302" parent="scene/blocks/mainGround" unique_id=2108730608 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 300, -2, 0)
+
+[node name="groundBlock303" parent="scene/blocks/mainGround" unique_id=1411670481 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 302, 0, 0)
+
+[node name="groundBlock304" parent="scene/blocks/mainGround" unique_id=1784493220 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 302, -2, 0)
+
+[node name="groundBlock305" parent="scene/blocks/mainGround" unique_id=1098998132 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 304, 0, 0)
+
+[node name="groundBlock306" parent="scene/blocks/mainGround" unique_id=71102006 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 304, -2, 0)
+
+[node name="groundBlock307" parent="scene/blocks/mainGround" unique_id=485570270 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 306, 0, 0)
+
+[node name="groundBlock308" parent="scene/blocks/mainGround" unique_id=785646199 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 306, -2, 0)
+
+[node name="groundBlock309" parent="scene/blocks/mainGround" unique_id=555183942 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 308, 0, 0)
+
+[node name="groundBlock310" parent="scene/blocks/mainGround" unique_id=1433502835 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 308, -2, 0)
+
+[node name="groundBlock311" parent="scene/blocks/mainGround" unique_id=1995528370 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 310, 0, 0)
+
+[node name="groundBlock312" parent="scene/blocks/mainGround" unique_id=520345985 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 310, -2, 0)
+
+[node name="groundBlock313" parent="scene/blocks/mainGround" unique_id=1531337431 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 312, 0, 0)
+
+[node name="groundBlock314" parent="scene/blocks/mainGround" unique_id=1591135407 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 312, -2, 0)
+
+[node name="groundBlock315" parent="scene/blocks/mainGround" unique_id=2044754899 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 314, 0, 0)
+
+[node name="groundBlock316" parent="scene/blocks/mainGround" unique_id=585977643 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 314, -2, 0)
+
+[node name="groundBlock317" parent="scene/blocks/mainGround" unique_id=1755265658 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 316, 0, 0)
+
+[node name="groundBlock318" parent="scene/blocks/mainGround" unique_id=1274630919 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 316, -2, 0)
+
+[node name="groundBlock319" parent="scene/blocks/mainGround" unique_id=446260991 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 318, 0, 0)
+
+[node name="groundBlock320" parent="scene/blocks/mainGround" unique_id=1335815966 instance=ExtResource("10_fy1r4")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 318, -2, 0)
+
+[node name="objects" type="Node3D" parent="scene" unique_id=1670021068]
+
+[node name="pipe" parent="scene/objects" unique_id=405892189 instance=ExtResource("12_vh523")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 1, 0)
+enterble = false
+
+[node name="pipe2" parent="scene/objects" unique_id=32847297 instance=ExtResource("12_vh523")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 76, 0, 0)
+enterble = false
+
+[node name="pipe3" parent="scene/objects" unique_id=796751018 instance=ExtResource("12_vh523")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 88, 2, 0)
+enterble = false
+
+[node name="pipe4" parent="scene/objects" unique_id=1349907881 instance=ExtResource("12_vh523")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 100, 3, 0)
+enterble = false
+
+[node name="pipe6" parent="scene/objects" unique_id=1193336023 instance=ExtResource("12_vh523")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 302, 3, 0)
+scene_path = "res://assets/scenes/level2.tscn"
+
+[node name="pipe5" parent="scene/objects" unique_id=1548377598 instance=ExtResource("12_vh523")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 122, 2, 0)
+enterble = false
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=507083131]
+environment = SubResource("Environment_wfsp4")
+
+[node name="entities" type="Node3D" parent="." unique_id=202572604 groups=["entitiesNodeParent"]]
+
+[node name="player" parent="entities" unique_id=901680893 instance=ExtResource("13_16nd4")]
+unique_name_in_owner = true
+transform = Transform3D(-0.50000006, 0, -0.8660254, 0, 1, 0, 0.8660254, 0, -0.50000006, 14, 1.0285563, 0)
+
+[node name="enemies" type="Node3D" parent="entities" unique_id=660686463]
+
+[node name="boomba" parent="entities/enemies" unique_id=1011026309 instance=ExtResource("14_f656y")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 83.52789, 1.2894974, 0)
+axis_lock_angular_y = true
+
+[node name="boomba2" parent="entities/enemies" unique_id=62871798 instance=ExtResource("14_f656y")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 178.5279, 17.289497, 0)
+axis_lock_angular_y = true
+side_right = false
+
+[node name="boomba3" parent="entities/enemies" unique_id=638532514 instance=ExtResource("14_f656y")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 181.5279, 17.289497, 0)
+axis_lock_angular_y = true
+side_right = false
+
+[node name="boomba4" parent="entities/enemies" unique_id=2101033474 instance=ExtResource("14_f656y")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 21.527891, 1.2894974, 0)
+axis_lock_angular_y = true
+
+[node name="boomba5" parent="entities/enemies" unique_id=776240608 instance=ExtResource("14_f656y")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 68.52789, 1.2894974, 0)
+axis_lock_angular_y = true
+
+[node name="SpotLight3D" type="SpotLight3D" parent="entities" unique_id=1155558032]
+transform = Transform3D(-0.50000006, -0.8660254, 0, 0.8660254, -0.50000006, 0, 0, 0, 1, 12, 0, 0)
+light_energy = 1.451

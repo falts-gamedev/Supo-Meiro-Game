@@ -1,0 +1,110 @@
+[gd_scene format=3 uid="uid://07kggp85hdxu"]
+
+[ext_resource type="Texture2D" uid="uid://cuokl3sxbpkyd" path="res://assets/sprites/97403426-4389-4ef0-a542-6e7b4b65e0eb.png" id="1_edy6w"]
+[ext_resource type="Script" uid="uid://bn7qk36i7bc88" path="res://assets/scripts/headphone_warn.gd" id="1_my6kp"]
+[ext_resource type="FontFile" uid="uid://khtqvdd8dlli" path="res://assets/fonts/VCR_OSD_MONO_1.001.ttf" id="2_esndc"]
+
+[sub_resource type="Animation" id="Animation_my6kp"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_easeo"]
+resource_name = "enter"
+length = 5.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.1, 1.1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_vtb8q"]
+_data = {
+&"RESET": SubResource("Animation_my6kp"),
+&"enter": SubResource("Animation_easeo")
+}
+
+[node name="headset_warn" type="Control" unique_id=436273081]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(576, 320)
+script = ExtResource("1_my6kp")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=2138416451]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1975015231]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -510.4
+offset_top = -564.8
+offset_right = 513.6
+offset_bottom = 459.2
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.3, 0.3)
+pivot_offset = Vector2(512, 504)
+texture = ExtResource("1_edy6w")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=642714753]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -256.0
+offset_top = -240.79999
+offset_right = 256.0
+offset_bottom = -136.0
+grow_horizontal = 2
+grow_vertical = 0
+pivot_offset = Vector2(104, 32)
+theme_override_fonts/normal_font = ExtResource("2_esndc")
+theme_override_font_sizes/normal_font_size = 24
+bbcode_enabled = true
+text = "[wave] T_EXIT_LANG"
+scroll_active = false
+horizontal_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1986434831]
+libraries/ = SubResource("AnimationLibrary_vtb8q")
+autoplay = &"enter"
+
+[node name="Timer" type="Timer" parent="." unique_id=217382399]
+wait_time = 4.0
+one_shot = true
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

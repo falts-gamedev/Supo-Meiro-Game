@@ -5,5 +5,6 @@ var data: Dictionary={
 	"sensibility": 5,
 	"resolution_x": 1920,
 	"resolution_y": 1080,
-	"language": "en-US"
+	"language": "en-US",
+	"current_level": "level1" # level1 , level2, florest
 }

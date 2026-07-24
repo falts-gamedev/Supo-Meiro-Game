@@ -34,4 +34,7 @@ func _on_span_pressed() -> void:
 func exit_and_save():
 	GameConfig.data["language"] = selected_language
 	await SaveLoadDataManager.save_game_data(GameConfig.data)
-	TransitionScene.change_scene("res://assets/cutscenes/cutscene_1.tscn", "in_out", 1,4,1, false)
+	TransitionScene.change_scene("res://assets/scenes/headset_warn.tscn", "in_out", 1,2,1, false, false)
+
+func _on_button_hover() -> void:
+	$button_hover.play()

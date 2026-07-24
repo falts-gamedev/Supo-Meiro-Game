@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://b5iqw4s6oalpa" path="res://assets/scripts/player_main_detecter.gd" id="3_4wcc8"]
 [ext_resource type="PackedScene" uid="uid://4p2yulaq1hrv" path="res://assets/models/meiro_explode.glb" id="3_14505"]
 [ext_resource type="AudioStream" uid="uid://bikjxl33ujg74" path="res://assets/music/explodeSound.mp3" id="5_8sknh"]
+[ext_resource type="AudioStream" uid="uid://b33x0djb85l6e" path="res://assets/sounds/562197__gristi__snd_jump_flip.wav" id="6_0gfpk"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_14505"]
 size = Vector3(1.9707642, 3.6130066, 1.9556274)
@@ -154,6 +155,10 @@ shape = SubResource("BoxShape3D_4wcc8")
 [node name="explosionSound" type="AudioStreamPlayer" parent="." unique_id=909070656]
 stream = ExtResource("5_8sknh")
 volume_db = -10.0
+
+[node name="jump" type="AudioStreamPlayer" parent="." unique_id=1441235889]
+stream = ExtResource("6_0gfpk")
+volume_db = -3.238
 
 [node name="timers" type="Node" parent="." unique_id=2044506197]
 
