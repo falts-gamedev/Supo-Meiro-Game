@@ -13,12 +13,13 @@ T_CREDITS,CRÉDITOS,CREDITS,CRÉDITOS
 T_RESHELP,Aperte [F1] ou [F2] para ajustar resolução no jogo.
 T_SINOPSE,"Capítulo 1: Descubra por que Meiro é tão azarado em seus objetivos, e a verdadeira face dos seus pesadelos.","Chapter 1: Discover why Meiro is so unlucky in his goals, and the true face of his nightmares.","Capítulo 1: Descubre por qué Meiro tiene tan mala suerte en sus objetivos, y el verdadero rostro de sus pesadillas."
 T_HEADSETWARN,"Use fones de ouvido para melhor experiência","Use headphones for a better experience","Usa auriculares para una mejor experiencia"
-S_A1,Inicializando...,,Inicializando...
+S_A1,Inicializando...,"",Inicializando...
 S_A2,Algumas tentativas depois...,,Unos intentos depués...
 S_A3,Meiro: Vamus lah,Meiro: Vamonoss
-S_A4,Isso precisa acabar,,Esto debe terminar
-S_A5,"Por favor, permaneça em espera",,"Por favor, permanezca en espera"
+S_A4,Isso precisa acabar,"",Esto debe terminar
+S_A5,"Por favor, permaneça em espera","","Por favor, permanezca en espera"
 T_LOADING,Carregando...,Loading...,Cargando...
+T_DESCER,Pressione [S] para descer,Press [S] to go down,Presiona [S] para bajar
 T_SAVE_LANG,Pressione [ENTER] para prosseguir,Press [ENTER] to continue,Presiona [ENTER] para continuar
 T_EXIT_LANG,Pressione [EXIT] para prosseguir,Press [EXIT] to continue,Presiona [EXIT] para continuar
 SPEECH_1,Meiro: O que tá acontecendo?, Meiro: What´s happen?, Meiro: O que estas aconteciendo?

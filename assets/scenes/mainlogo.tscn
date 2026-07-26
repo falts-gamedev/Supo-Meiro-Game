@@ -1,0 +1,118 @@
+[gd_scene format=3 uid="uid://cr0qv8y6fnem"]
+
+[ext_resource type="Script" uid="uid://gw517je6gc0e" path="res://assets/scripts/mainlogo.gd" id="1_3c2qq"]
+[ext_resource type="Texture2D" uid="uid://c5s4cjffp5qvs" path="res://assets/sprites/bostola.png" id="1_r6o12"]
+[ext_resource type="FontFile" uid="uid://khtqvdd8dlli" path="res://assets/fonts/VCR_OSD_MONO_1.001.ttf" id="2_3c2qq"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_6rblb"]
+font = ExtResource("2_3c2qq")
+font_size = 49
+
+[sub_resource type="LabelSettings" id="LabelSettings_4r2rs"]
+font = ExtResource("2_3c2qq")
+font_size = 49
+font_color = Color(1, 1, 0, 1)
+
+[sub_resource type="Animation" id="Animation_6rblb"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_4r2rs"]
+resource_name = "enter"
+length = 5.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.1, 1.1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_mstku"]
+_data = {
+&"RESET": SubResource("Animation_6rblb"),
+&"enter": SubResource("Animation_4r2rs")
+}
+
+[node name="logo" type="Control" unique_id=964315969]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(576, 320)
+script = ExtResource("1_3c2qq")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=591586948]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1964023914]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -512.0
+offset_top = -512.0
+offset_right = 512.0
+offset_bottom = 512.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.2, 0.2)
+pivot_offset = Vector2(520, 520)
+texture = ExtResource("1_r6o12")
+
+[node name="Label" type="Label" parent="." unique_id=678085005]
+layout_mode = 0
+offset_left = 312.0
+offset_top = 304.0
+offset_right = 513.0
+offset_bottom = 348.0
+pivot_offset = Vector2(104, 24)
+text = "BOSTOLA"
+label_settings = SubResource("LabelSettings_6rblb")
+
+[node name="Label2" type="Label" parent="." unique_id=1369719203]
+layout_mode = 0
+offset_left = 640.0
+offset_top = 304.0
+offset_right = 841.0
+offset_bottom = 348.0
+pivot_offset = Vector2(104, 24)
+text = "STUDIOS"
+label_settings = SubResource("LabelSettings_4r2rs")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=706828523]
+libraries/ = SubResource("AnimationLibrary_mstku")
+autoplay = &"enter"
+
+[node name="Timer" type="Timer" parent="." unique_id=860151490]
+wait_time = 4.0
+one_shot = true
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

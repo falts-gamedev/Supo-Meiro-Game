@@ -2,7 +2,7 @@ extends Control
 
 
 func _ready() -> void:
-	pass # Replace with function body.
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -34,3 +34,11 @@ func _on_credits_pressed() -> void:
 
 func _on_button_mouse_entered() -> void:
 	$button_hover.play()
+
+
+func _on_button_2_pressed() -> void:
+	OS.shell_open("https://discord.com/users/1170119355867086888")
+
+
+func _on_button_pressed() -> void:
+	OS.shell_open("https://faltsgamedev.itch.io/supo-meiro-game")

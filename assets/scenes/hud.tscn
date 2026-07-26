@@ -133,11 +133,6 @@ offset_right = 1116.0
 offset_bottom = 632.0
 script = ExtResource("1_tdpgl")
 
-[node name="Label" type="Label" parent="." unique_id=223881796]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
-
 [node name="Label2" type="Label" parent="." unique_id=1596496592]
 visible = false
 layout_mode = 1

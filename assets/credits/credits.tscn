@@ -106,7 +106,7 @@ bbcode_enabled = true
 text = "[wave][b]Thanks for playing! :)[/b][/wave]
 
 [color=aqua][b]Development[/b][/color]
-Falts (formerly JC)[font_size=10]
+Falts GameDev [font_size=10]
 [url]https://youtube.com/@jc_devs-q1n[/url]
 Discord: jcgamerdev
 [/font_size]
@@ -137,16 +137,17 @@ Pixel Art: Aseprite
 
 
 [center]
-All rights reserved © 2026 Bostola Studios
+2026 - Bostola Studios
 
 [img width=90]res://assets/sprites/meiros-head.png[/img]: \"Thanks for playing my game!\"
 [/center]
 
-Exit [ESC] / Restart [R]"
+Exit [ESC] / Title [R]"
 horizontal_alignment = 1
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1870689549]
 libraries/ = SubResource("AnimationLibrary_lr4pg")
 autoplay = &"creditis_roll"
 
+[connection signal="meta_clicked" from="RichTextLabel" to="." method="_on_rich_text_label_meta_clicked"]
 [connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]

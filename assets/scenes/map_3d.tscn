@@ -404,7 +404,8 @@ unique_name_in_owner = true
 [node name="glitch_sound" type="AudioStreamPlayer" parent="ui" unique_id=1157728027]
 unique_name_in_owner = true
 stream = ExtResource("79_u7l0j")
-volume_db = -13.0
+volume_db = -55.1
+autoplay = true
 parameters/looping = true
 
 [node name="ambient" type="Node3D" parent="." unique_id=1384328322]

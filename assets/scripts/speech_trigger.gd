@@ -1,13 +1,9 @@
-extends Area3D
-
-@export var text: String = "triggered"
-
-func _ready() -> void:
-	self.connect("body_entered", trigerred)
-
-func trigerred():
-	%subtitle_manager.speech(text)
+extends Node3D
 
 
 func _on_speech_trigger_body_entered(body: Node3D) -> void:
-	%subtitle_manager.speech("SPEECH_1")
+	%subtitle_manager.speech("SPEECH_1", 3, true)
+
+
+func _on_speech_trigger_2_body_entered(body: Node3D) -> void:
+	%subtitle_manager.speech("SPEECH_2", 2, true)

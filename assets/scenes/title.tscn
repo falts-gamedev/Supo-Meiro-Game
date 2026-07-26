@@ -79,6 +79,8 @@
 [ext_resource type="Texture2D" uid="uid://coexu1hqt6ngh" path="res://assets/sprites/glitch/snaplytics_io_glitch2.0.ogv0001-0071_frame-071_0m02s333ms.jpg" id="72_cv1tq"]
 [ext_resource type="Texture2D" uid="uid://yg2oll31qtwd" path="res://assets/sprites/glitch/snaplytics_io_glitch2.0.ogv0001-0071_frame-072_0m02s367ms.jpg" id="73_50tt8"]
 [ext_resource type="AudioStream" uid="uid://bw6tefvsumyhd" path="res://assets/sounds/Full-VHS-Sound-RubyBeard-_480p_-h264_-youtube_.mp3" id="79_oik2g"]
+[ext_resource type="Texture2D" uid="uid://dtcmaj8pmcw56" path="res://assets/sprites/itchio.PNG" id="80_ryxwu"]
+[ext_resource type="Texture2D" uid="uid://vknyu76my1hb" path="res://assets/sprites/discord.png" id="81_e0k0p"]
 
 [sub_resource type="Gradient" id="Gradient_np7yl"]
 offsets = PackedFloat32Array(0.23584905, 0.8207547)
@@ -511,9 +513,35 @@ stream = ExtResource("79_oik2g")
 autoplay = true
 parameters/looping = true
 
+[node name="Button" type="Button" parent="." unique_id=1996972996]
+layout_mode = 0
+offset_left = 832.0
+offset_top = 296.0
+offset_right = 1346.0
+offset_bottom = 808.0
+scale = Vector2(0.08, 0.08)
+pivot_offset = Vector2(248, 296)
+icon = ExtResource("80_ryxwu")
+icon_alignment = 1
+
+[node name="Button2" type="Button" parent="." unique_id=1627454671]
+layout_mode = 0
+offset_left = 783.99994
+offset_top = 296.0
+offset_right = 1298.0
+offset_bottom = 808.0
+scale = Vector2(0.08, 0.08)
+pivot_offset = Vector2(248, 296)
+icon = ExtResource("81_e0k0p")
+flat = true
+icon_alignment = 1
+expand_icon = true
+
 [connection signal="mouse_entered" from="buttons/newgame" to="." method="_on_button_mouse_entered"]
 [connection signal="pressed" from="buttons/newgame" to="." method="_on_newgame_pressed"]
 [connection signal="mouse_entered" from="buttons/loadgame" to="." method="_on_button_mouse_entered"]
 [connection signal="pressed" from="buttons/loadgame" to="." method="_on_loadgame_pressed"]
 [connection signal="mouse_entered" from="buttons/credits" to="." method="_on_button_mouse_entered"]
 [connection signal="pressed" from="buttons/credits" to="." method="_on_credits_pressed"]
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="Button2" to="." method="_on_button_2_pressed"]

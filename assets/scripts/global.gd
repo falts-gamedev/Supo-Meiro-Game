@@ -12,7 +12,7 @@ var life: int:
 	set(value):
 		life = clampi(value, 0,100)
 
-var papers_collected: int = 4
+var papers_collected: int = 0
 
 signal player_damaged
 

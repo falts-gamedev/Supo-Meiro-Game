@@ -15,10 +15,10 @@ var invincible: bool = false
 var locked: bool = false
 var can_friction: bool = true
 
-var speed = 5 #5
+var speed = 5.0 #5
 var speed_running = 8.0
 var fatigue = 1
-var jump_velocity = 14.0 #13
+var jump_velocity = 14.0 
 var friction: float = 8
 var acceleration: float = 10.0
 var jump_max_time: float = 0.3
@@ -57,6 +57,7 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("Jump") and is_on_floor() and not locked:
 		can_jumping = true
 		jump_timer_count()      
+		$jump.play()
 	if Input.is_action_pressed("Jump") and can_jumping:
 		velocity.y = jump_velocity
 	if Input.is_action_just_released("Jump"):
@@ -118,9 +119,10 @@ func on_death():
 	
 	$AnimationPlayer.play("on_death")
 	await get_tree().create_timer(6).timeout
-	
-	TransitionScene.change_scene("res://assets/scenes/morteScene.tscn", "none", 1,0,0, false)
-
+	if Global.player_lifes < 0:
+		TransitionScene.change_scene("res://assets/scenes/gameover.tscn", "in_out", 1,0,0, false)
+	else:
+		TransitionScene.change_scene("res://assets/scenes/morteScene.tscn", "none", 1,0,0, false)
 func force_jump(force: String = "medium"):
 	if force == "low":
 		velocity.y = 7.5
@@ -182,7 +184,7 @@ func explode():
 func damage(damage_direction: int=0):
 	if dead or invincible: return
 	Global.emit_signal("player_damaged")
-	Global.life -= 20
+	Global.life -= 34
 	fatigate(2, 4)
 	detecter.turn_hurtbox(false)
 	if damage_direction != 0:

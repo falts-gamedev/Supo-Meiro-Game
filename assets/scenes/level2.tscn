@@ -52,7 +52,7 @@ size = Vector3(8, 12, 7)
 size = Vector3(8, 12, 7)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_5v7py"]
-size = Vector3(1, 11, 3)
+size = Vector3(1, 23, 3)
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_lp3js"]
 size = Vector2(2, 2.86)
@@ -79,38 +79,38 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("entities/player:rotation")
+tracks/1/path = NodePath("monster:position")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0, 0, 0)]
+"values": [Vector3(297.9704, 5.5162783, -1.3553524)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("monster:position")
+tracks/2/path = NodePath("sounds/music:volume_db")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(297.9704, 5.5162783, -1.3553524)]
+"values": [0.0]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("sounds/music:volume_db")
+tracks/3/path = NodePath("scene/Camera:rotation")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [0.0]
+"values": [Vector3(0, 0, 0)]
 }
 
 [sub_resource type="Animation" id="Animation_n7l4f"]
@@ -131,34 +131,22 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("entities/player:rotation")
+tracks/1/path = NodePath("monster:position")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(5.0242176, 5.8542175, 7.307551, 8.166667),
-"transitions": PackedFloat32Array(-2, -2, -2, 1),
-"update": 0,
-"values": [Vector3(0, 0, 0), Vector3(0, 0.5462881, 0), Vector3(0, -0.5235988, 0), Vector3(0, 0, 0)]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("monster:position")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
 "times": PackedFloat32Array(15.015001, 15.3),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Vector3(297.97, 5.516, 0), Vector3(277.97, 5.516, 0)]
 }
-tracks/3/type = "method"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("scene/Camera")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("scene/Camera")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
 "times": PackedFloat32Array(15.4),
 "transitions": PackedFloat32Array(1),
 "values": [{
@@ -166,17 +154,29 @@ tracks/3/keys = {
 "method": &"dead"
 }]
 }
-tracks/4/type = "value"
-tracks/4/imported = false
-tracks/4/enabled = true
-tracks/4/path = NodePath("sounds/music:volume_db")
-tracks/4/interp = 1
-tracks/4/loop_wrap = true
-tracks/4/keys = {
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("sounds/music:volume_db")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
 "times": PackedFloat32Array(0, 0.73333335),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [0.0, -80.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("scene/Camera:rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.033333335),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, -1.4835298, 0)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_wv8k2"]
@@ -204,6 +204,8 @@ script = ExtResource("1_ooq7a")
 
 [node name="subtitle_manager" parent="hud" unique_id=1189607306 instance=ExtResource("3_oavpb")]
 unique_name_in_owner = true
+offset_top = 256.0
+offset_bottom = 256.0
 
 [node name="sounds" type="Node3D" parent="." unique_id=277627267]
 
@@ -337,7 +339,7 @@ transform = Transform3D(3.0212417, 0, 0, 0, 3.0212417, 0, 0, 0, 3.0212417, 172.9
 
 [node name="Camera" type="Camera3D" parent="scene" unique_id=73721849 node_paths=PackedStringArray("target")]
 unique_name_in_owner = true
-transform = Transform3D(1.0000001, 0, 2.9802322e-08, 0, 1, 0, -2.9802322e-08, 0, 1.0000001, 0, 6.9907637, 12.705925)
+transform = Transform3D(1.0000001, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 6.9907637, 12.705925)
 script = ExtResource("7_oavpb")
 target = NodePath("../../entities/player")
 
@@ -2058,6 +2060,7 @@ collision_layer = 64
 collision_mask = 2
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="areas/speech_triggers/speech_trigger" unique_id=492548931]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, 0)
 shape = SubResource("BoxShape3D_5v7py")
 
 [node name="speech_trigger2" type="Area3D" parent="areas/speech_triggers" unique_id=2001874132]
@@ -2129,3 +2132,4 @@ mesh = SubResource("BoxMesh_g5fgl")
 [connection signal="body_entered" from="areas/fog_off_area2" to="." method="_on_fog_off_area_2_body_entered"]
 [connection signal="area_entered" from="areas/cam_in_trigger" to="." method="_on_cam_in_trigger_area_entered"]
 [connection signal="body_entered" from="areas/speech_triggers/speech_trigger" to="areas/speech_triggers" method="_on_speech_trigger_body_entered"]
+[connection signal="body_entered" from="areas/speech_triggers/speech_trigger2" to="areas/speech_triggers" method="_on_speech_trigger_2_body_entered"]

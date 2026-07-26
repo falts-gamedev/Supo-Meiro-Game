@@ -54,14 +54,14 @@ func _physics_process(delta: float) -> void:
 	
 	if flashlight_state:
 		$head/camera/lanterna.show()
-		Global.pression += randi_range(3,7) * delta
+		Global.pression += randi_range(1,3) * delta
 	else:
 		$head/camera/lanterna.hide()
 	
 	if Input.is_action_pressed("Run") and input_dir and Global.stamina3d > 0 and not exhausted:
 		speed = RUN_SPEED
 		Global.stamina3d -= stamina_less_speed * delta
-		Global.pression += randi_range(5,10) * delta
+		Global.pression += randi_range(2,5) * delta
 		is_running = true
 	else:
 		speed = SPEED
@@ -108,7 +108,7 @@ func _physics_process(delta: float) -> void:
 		headbob_time = 0
 
 		
-	if not input_dir:
+	if not is_running:
 		Global.stamina3d += stamina_less_speed/2 * delta
 
 	move_and_slide()
@@ -168,7 +168,7 @@ func pression_manager(delta):
 	if Global.pression >= 60.0:
 		var video_alpha = remap(Global.pression, 75.0, 100.0, 0.04, 0.6)
 		%sfx.modulate = Color(1,1,1,video_alpha)
-		var glitch_sound = remap(Global.pression, 70, 80.0, -50, 10)
+		var glitch_sound = remap(clamp(Global.pression, 70.0, 80.0), 70.0, 80.0, -50.0, 3.0)
 		%glitch_sound.volume_db = glitch_sound
 		
 		
@@ -194,7 +194,7 @@ func jumpscare():
 	TransitionScene.change_scene("res://assets/scenes/map_3d.tscn", "in_out", 1,4,1, false, false)
 
 func _on_jumpscare_check_frequence_timeout() -> void:
-	pression_down_value = randi_range(-20,5)
+	pression_down_value = randf_range(-5.0,15.0)
 
 	if Global.pression >= 85:
 		jumpscare_chance = randf_range(remap(Global.pression, 90.0, 100.0, 0.0, 100.0), 200.0)

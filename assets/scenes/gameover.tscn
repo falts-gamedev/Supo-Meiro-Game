@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://b2qam0p317615"]
+
+[ext_resource type="Script" uid="uid://crj5pop0gglcb" path="res://assets/scripts/gameover.gd" id="1_6om16"]
+[ext_resource type="FontFile" uid="uid://khtqvdd8dlli" path="res://assets/fonts/VCR_OSD_MONO_1.001.ttf" id="2_jb5wo"]
+
+[node name="gameover" type="Control" unique_id=792498072]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_6om16")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1335370124]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Timer" type="Timer" parent="." unique_id=1845045243]
+wait_time = 5.0
+one_shot = true
+autostart = true
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1947302756]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/normal_font = ExtResource("2_jb5wo")
+theme_override_font_sizes/normal_font_size = 91
+bbcode_enabled = true
+text = "[rainbow freq=1][tornado freq=6]GAME OVER"
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

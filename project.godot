@@ -11,8 +11,8 @@ config_version=5
 [application]
 
 config/name="Supo Meiro Game"
-config/description="Nada inspirado em Supa Meiro"
-run/main_scene="uid://cd5mag46ywskk"
+config/description="Nada inspirado em Supa Merio ou em uma empresa que revolucionou os jogos :P Confia"
+run/main_scene="uid://cr0qv8y6fnem"
 config/use_custom_user_dir=true
 config/custom_user_dir_name="bostola_studios/supo_meiro_game"
 config/features=PackedStringArray("4.6", "Mobile")
@@ -29,6 +29,7 @@ TransitionScene="*uid://ctol0wlmascid"
 
 [display]
 
+window/size/mode=3
 window/stretch/mode="canvas_items"
 
 [editor_plugins]

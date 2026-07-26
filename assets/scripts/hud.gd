@@ -16,7 +16,6 @@ func _ready() -> void:
 	$fade_hud.play("fade_in")
 
 func _process(delta: float) -> void:
-	$Label.text = str(Engine.get_frames_per_second())
 	
 	if old_life != Global.life:
 		old_life = Global.life
